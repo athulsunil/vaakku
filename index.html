@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 
@@ -3570,3 +3571,3061 @@
 </body>
 
 </html>
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaakku | English Malayalam Dictionary</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', 'Noto Sans Malayalam', sans-serif;
+            background: #ffffff;
+            color: #17211d;
+        }
+
+        header {
+            padding: 22px 8%;
+            border-bottom: 1px solid #eeeeee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #168052;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 90px 20px 60px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #168052;
+        }
+
+        .hero p {
+            color: #777777;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            max-width: 650px;
+            margin: auto;
+            display: flex;
+            padding: 8px;
+            border: 1px solid #dddddd;
+            border-radius: 12px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            background: #168052;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 20px 70px;
+        }
+
+        .section-title {
+            font-size: 23px;
+            margin-bottom: 22px;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .category {
+            padding: 22px;
+            border: 1px solid #eeeeee;
+            border-radius: 12px;
+            background: #ffffff;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            color: #17211d;
+            transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s, background 0.25s;
+        }
+
+        .category:hover {
+            border-color: #168052;
+            transform: translateY(-3px);
+        }
+
+        .category.active {
+            border-color: #168052;
+            background: #f4faf7;
+            box-shadow: 0 6px 20px rgba(22, 128, 82, 0.08);
+        }
+
+        .category:focus-visible {
+            outline: 2px solid #168052;
+            outline-offset: 2px;
+        }
+
+        .category h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .category p {
+            font-size: 12px;
+            color: #888888;
+        }
+
+        .topic-panel {
+            margin-top: 18px;
+            padding: 22px 24px 20px;
+            border: 1px solid #168052;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 6px 20px rgba(22, 128, 82, 0.08);
+        }
+
+        .topic-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 12px;
+            margin-bottom: 4px;
+            border-bottom: 1px solid #e3efe9;
+        }
+
+        .topic-panel-header h3 {
+            font-size: 18px;
+            color: #17211d;
+        }
+
+        .topic-panel-header p {
+            font-size: 13px;
+            color: #6f7c76;
+            margin-top: 2px;
+        }
+
+        .topic-close {
+            background: #f2f6f4;
+            color: #17211d;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .topic-close:hover {
+            background: #168052;
+            color: #ffffff;
+        }
+
+        .topic-filter {
+            width: 100%;
+            margin: 12px 0 8px;
+            padding: 11px 14px;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .topic-filter:focus {
+            border-color: #168052;
+        }
+
+        .topic-words-wrap {
+            max-height: 460px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .topic-empty {
+            padding: 18px 0 6px;
+            color: #777777;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .subsection-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #17211d;
+            margin: 34px 0 14px;
+        }
+
+        .category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .category-item {
+            border: 1px solid #eeeeee;
+            border-radius: 12px;
+            background: #ffffff;
+            overflow: hidden;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .category-item:hover {
+            border-color: #b7dccb;
+        }
+
+        .category-item.open {
+            border-color: #168052;
+            box-shadow: 0 6px 20px rgba(22, 128, 82, 0.08);
+        }
+
+        .category-toggle {
+            width: 100%;
+            padding: 18px 22px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            text-align: left;
+            font-family: inherit;
+            color: #17211d;
+            transition: background 0.2s;
+        }
+
+        .category-toggle:hover {
+            background: #f8faf9;
+        }
+
+        .category-item.open .category-toggle {
+            background: #f4faf7;
+            border-bottom: 1px solid #e3efe9;
+        }
+
+        .category-toggle:focus-visible {
+            outline: 2px solid #168052;
+            outline-offset: -2px;
+        }
+
+        .category-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+        }
+
+        .category-index {
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: #f2f6f4;
+            color: #168052;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .category-item.open .category-index {
+            background: #168052;
+            color: #ffffff;
+        }
+
+        .category-info h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .category-info p {
+            font-family: 'Noto Sans Malayalam', 'DM Sans', sans-serif;
+            font-size: 13px;
+            color: #6f7c76;
+        }
+
+        .category-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .category-count {
+            font-size: 12px;
+            font-weight: 600;
+            color: #168052;
+            background: #eaf5ef;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .category-chevron {
+            width: 18px;
+            height: 18px;
+            color: #6f7c76;
+            transition: transform 0.25s ease, color 0.2s;
+        }
+
+        .category-item.open .category-chevron {
+            transform: rotate(180deg);
+            color: #168052;
+        }
+
+        .category-panel {
+            padding: 8px 22px 20px;
+            background: #ffffff;
+        }
+
+        .word-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0 28px;
+        }
+
+        .word-row {
+            padding: 13px 0;
+            border-bottom: 1px solid #f0f2f1;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .word-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+        }
+
+        .word-en {
+            font-size: 15px;
+            font-weight: 700;
+            color: #17211d;
+        }
+
+        .word-ml {
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: #168052;
+            text-align: right;
+        }
+
+        .word-note {
+            font-family: 'Noto Sans Malayalam', 'DM Sans', sans-serif;
+            font-size: 12px;
+            color: #777777;
+            line-height: 1.5;
+        }
+
+        .word-card {
+            display: none;
+            max-width: 650px;
+            margin: 28px auto 0;
+            padding: 30px;
+            border: 1px solid #eeeeee;
+            border-radius: 15px;
+            background: #ffffff;
+            text-align: left;
+        }
+
+        .word-card h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .meaning {
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            color: #168052;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .definition {
+            color: #777777;
+            line-height: 1.7;
+        }
+
+        .example {
+            margin-top: 20px;
+            padding: 18px;
+            background: #f8f9f8;
+            border-radius: 10px;
+        }
+
+        .example p {
+            margin-top: 8px;
+        }
+
+        footer {
+            padding: 25px;
+            border-top: 1px solid #eeeeee;
+            text-align: center;
+            color: #888888;
+            font-size: 13px;
+        }
+
+        @media(max-width: 768px) {
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .word-list {
+                grid-template-columns: 1fr;
+            }
+
+            .word-row-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+            }
+
+            .word-ml {
+                text-align: left;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .search-box button {
+                padding: 12px;
+            }
+
+            .categories {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .topic-panel {
+                padding: 16px;
+            }
+
+            .category-toggle {
+                padding: 15px 16px;
+            }
+
+            .category-panel {
+                padding: 6px 16px 16px;
+            }
+
+            .category-count {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">va<span>akku.</span></div>
+        <p>English → Malayalam Dictionary</p>
+    </header>
+
+    <section class="hero">
+        <h1>Find the meaning.<br>
+            <span>Learn a new word.</span>
+        </h1>
+
+        <p>Explore English words with simple Malayalam meanings.</p>
+
+        <div class="search-box">
+            <input type="text" id="wordInput" placeholder="Search an English word...">
+
+            <button onclick="searchWord()">Search</button>
+        </div>
+
+        <div class="word-card" id="wordCard">
+
+            <h2 id="englishWord"></h2>
+
+            <div class="meaning" id="malayalamMeaning"></div>
+
+            <p class="definition" id="definition"></p>
+
+            <div class="example">
+                <strong>Example Sentence</strong>
+                <p id="example"></p>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="container">
+
+        <h2 class="section-title">Explore Categories</h2>
+
+        <div class="categories" id="topicCategories"></div>
+
+        <div class="topic-panel" id="topicPanel" hidden></div>
+
+        <h3 class="subsection-title">Grammar &amp; Language</h3>
+
+        <div class="category-list" id="categoryList"></div>
+
+    </div>
+
+    <footer>
+        © 2026 Vaak ku. English to Malayalam Dictionary.
+    </footer>
+
+    <script>
+
+        const dictionary = {
+            "beautiful": {
+                meaning: "സുന്ദരമായ / മനോഹരമായ",
+                definition: "Pleasing the senses or mind aesthetically.",
+                example: "The flowers are beautiful."
+            },
+
+            "important": {
+                meaning: "പ്രധാനപ്പെട്ട",
+                definition: "Having great importance or value.",
+                example: "Education is important."
+            },
+
+            "honest": {
+                meaning: "സത്യസന്ധമായ",
+                definition: "Truthful and fair.",
+                example: "She is an honest person."
+            },
+
+            "knowledge": {
+                meaning: "അറിവ്",
+                definition: "Information and understanding gained through learning.",
+                example: "Knowledge is power."
+            },
+
+            "opportunity": {
+                meaning: "അവസരം",
+                definition: "A suitable time or situation to do something.",
+                example: "This is a great opportunity."
+            },
+
+            "business": {
+                meaning: "വ്യാപാരം / ബിസിനസ്",
+                definition: "The activity of buying and selling goods or services.",
+                example: "He started a new business."
+            }
+        };
+
+        async function searchWord() {
+
+            const word = document
+                .getElementById("wordInput")
+                .value.trim().toLowerCase();
+
+            const card = document.getElementById("wordCard");
+
+            if (!word) {
+                alert("Please enter an English word.");
+                return;
+            }
+
+            let result = dictionary[word];
+
+            if (!result) {
+                try {
+                    const response = await fetch(
+                        "https://api.mymemory.translated.net/get?q=" +
+                        encodeURIComponent(word) + "&langpair=en|ml"
+                    );
+
+                    const data = await response.json();
+
+                    if (data.responseStatus !== 200) {
+                        throw new Error("Translation unavailable");
+                    }
+
+                    result = {
+                        meaning: data.responseData.translatedText,
+                        definition: "Malayalam translation of the searched English word.",
+                        example: "Try using this word in a sentence."
+                    };
+
+                } catch (error) {
+                    alert("Meaning not found. Please try another word.");
+                    return;
+                }
+            }
+
+            document.getElementById("englishWord").innerText = word;
+
+            document.getElementById("malayalamMeaning").innerText =
+                result.meaning;
+
+            document.getElementById("definition").innerText =
+                result.definition;
+
+            document.getElementById("example").innerText =
+                result.example;
+
+            card.style.display = "block";
+        }
+
+        const topicCategories = [
+            {
+                id: "daily-use",
+                title: "Daily Use",
+                subtitle: "Everyday English words",
+                words: [
+                    { en: "Morning", ml: "രാവിലെ" },
+                    { en: "Afternoon", ml: "ഉച്ചയ്ക്ക് ശേഷം" },
+                    { en: "Evening", ml: "വൈകുന്നേരം" },
+                    { en: "Night", ml: "രാത്രി" },
+                    { en: "Today", ml: "ഇന്ന്" },
+                    { en: "Tomorrow", ml: "നാളെ" },
+                    { en: "Yesterday", ml: "ഇന്നലെ" },
+                    { en: "Water", ml: "വെള്ളം" },
+                    { en: "Air", ml: "വായു" },
+                    { en: "Fire", ml: "തീ" },
+                    { en: "Light", ml: "വെളിച്ചം" },
+                    { en: "Dark", ml: "ഇരുട്ട്" },
+                    { en: "Sun", ml: "സൂര്യൻ" },
+                    { en: "Moon", ml: "ചന്ദ്രൻ" },
+                    { en: "Rain", ml: "മഴ" },
+                    { en: "Wind", ml: "കാറ്റ്" },
+                    { en: "Home", ml: "വീട്" },
+                    { en: "Room", ml: "മുറി" },
+                    { en: "Door", ml: "വാതിൽ" },
+                    { en: "Window", ml: "ജനൽ" },
+                    { en: "Table", ml: "മേശ" },
+                    { en: "Chair", ml: "കസേര" },
+                    { en: "Bed", ml: "കിടക്ക" },
+                    { en: "Floor", ml: "തറ" },
+                    { en: "Wall", ml: "ചുവർ" },
+                    { en: "Roof", ml: "മേൽക്കൂര" },
+                    { en: "Kitchen", ml: "അടുക്കള" },
+                    { en: "Bath", ml: "കുളി" },
+                    { en: "Soap", ml: "സോപ്പ്" },
+                    { en: "Towel", ml: "തോർത്ത് / ടവൽ" },
+                    { en: "Mirror", ml: "കണ്ണാടി" },
+                    { en: "Comb", ml: "ചീപ്പ്" },
+                    { en: "Clock", ml: "ഘടികാരം / ക്ലോക്ക്" },
+                    { en: "Key", ml: "താക്കോൽ" },
+                    { en: "Lock", ml: "പൂട്ട്" },
+                    { en: "Bag", ml: "സഞ്ചി / ബാഗ്" },
+                    { en: "Clothes", ml: "വസ്ത്രങ്ങൾ" },
+                    { en: "Shirt", ml: "കുപ്പായം / ഷർട്ട്" },
+                    { en: "Shoe", ml: "ചെരുപ്പ് / ഷൂ" },
+                    { en: "Umbrella", ml: "കുട" },
+                    { en: "Family", ml: "കുടുംബം" },
+                    { en: "Mother", ml: "അമ്മ" },
+                    { en: "Father", ml: "അച്ഛൻ" },
+                    { en: "Brother", ml: "സഹോദരൻ" },
+                    { en: "Sister", ml: "സഹോദരി" },
+                    { en: "Child", ml: "കുട്ടി" },
+                    { en: "Friend", ml: "സുഹൃത്ത്" },
+                    { en: "Neighbor", ml: "അയൽക്കാരൻ" },
+                    { en: "Guest", ml: "അതിഥി" },
+                    { en: "People", ml: "ജനങ്ങൾ" },
+                    { en: "Money", ml: "പണം" },
+                    { en: "Time", ml: "സമയം" },
+                    { en: "Day", ml: "ദിവസം" },
+                    { en: "Week", ml: "ആഴ്ച" },
+                    { en: "Month", ml: "മാസം" },
+                    { en: "Year", ml: "വർഷം" },
+                    { en: "Work", ml: "ജോലി" },
+                    { en: "Rest", ml: "വിശ്രമം" },
+                    { en: "Sleep", ml: "ഉറക്കം" },
+                    { en: "Wake up", ml: "ഉണരുക" },
+                    { en: "Walk", ml: "നടക്കുക" },
+                    { en: "Sit", ml: "ഇരിക്കുക" },
+                    { en: "Stand", ml: "നിൽക്കുക" },
+                    { en: "Speak", ml: "സംസാരിക്കുക" },
+                    { en: "Listen", ml: "കേൾക്കുക" },
+                    { en: "Look", ml: "നോക്കുക" },
+                    { en: "Wait", ml: "കാത്തിരിക്കുക" },
+                    { en: "Open", ml: "തുറക്കുക" },
+                    { en: "Close", ml: "അടയ്ക്കുക" },
+                    { en: "Start", ml: "തുടങ്ങുക" },
+                    { en: "Stop", ml: "നിർത്തുക" },
+                    { en: "Clean", ml: "വൃത്തിയുള്ള / വൃത്തിയാക്കുക" },
+                    { en: "Wash", ml: "കഴുകുക" },
+                    { en: "Buy", ml: "വാങ്ങുക" },
+                    { en: "Give", ml: "കൊടുക്കുക" },
+                    { en: "Take", ml: "എടുക്കുക" },
+                    { en: "Keep", ml: "സൂക്ഷിക്കുക / വയ്ക്കുക" },
+                    { en: "Find", ml: "കണ്ടെത്തുക" },
+                    { en: "Help", ml: "സഹായം" },
+                    { en: "Care", ml: "ശ്രദ്ധ / കരുതൽ" },
+                    { en: "Love", ml: "സ്നേഹം" },
+                    { en: "Respect", ml: "ബഹുമാനം" },
+                    { en: "Trust", ml: "വിശ്വാസം" },
+                    { en: "Hope", ml: "പ്രതീക്ഷ" },
+                    { en: "Dream", ml: "സ്വപ്നം" },
+                    { en: "Smile", ml: "പുഞ്ചിരി" },
+                    { en: "Happy", ml: "സന്തോഷമുള്ള" },
+                    { en: "Sad", ml: "ദുഃഖിതമായ" },
+                    { en: "Angry", ml: "കോപമുള്ള" },
+                    { en: "Tired", ml: "ക്ഷീണിച്ച" },
+                    { en: "Truth", ml: "സത്യം" },
+                    { en: "Lie", ml: "നുണ" },
+                    { en: "Promise", ml: "വാഗ്ദാനം" },
+                    { en: "Mistake", ml: "തെറ്റ്" },
+                    { en: "Sorry", ml: "ക്ഷമിക്കണം" },
+                    { en: "Please", ml: "ദയവായി" },
+                    { en: "Welcome", ml: "സ്വാഗതം" },
+                    { en: "Thank you", ml: "നന്ദി" },
+                    { en: "Yes", ml: "അതെ" },
+                    { en: "No", ml: "അല്ല / വേണ്ട" },
+                    { en: "Early", ml: "നേരത്തെ" },
+                    { en: "Late", ml: "വൈകി" },
+                    { en: "Near", ml: "അടുത്ത്" },
+                    { en: "Far", ml: "ദൂരെ" },
+                    { en: "Together", ml: "ഒരുമിച്ച്" },
+                    { en: "Alone", ml: "ഒറ്റയ്ക്ക്" },
+                    { en: "Always", ml: "എപ്പോഴും" },
+                    { en: "Never", ml: "ഒരിക്കലും അല്ല" },
+                    { en: "Sometimes", ml: "ചിലപ്പോൾ" },
+                    { en: "Often", ml: "പലപ്പോഴും" },
+                    { en: "Usually", ml: "സാധാരണയായി" },
+                    { en: "Now", ml: "ഇപ്പോൾ" },
+                    { en: "Soon", ml: "വേഗം / ഉടൻ" },
+                    { en: "Later", ml: "പിന്നീട്" },
+                    { en: "Again", ml: "വീണ്ടും" },
+                    { en: "Before", ml: "മുമ്പ്" },
+                    { en: "After", ml: "ശേഷം" },
+                    { en: "Inside", ml: "അകത്ത്" },
+                    { en: "Outside", ml: "പുറത്ത്" },
+                    { en: "Up", ml: "മുകളിൽ" },
+                    { en: "Down", ml: "താഴെ" },
+                    { en: "Left", ml: "ഇടത്" },
+                    { en: "Right", ml: "വലത്" },
+                    { en: "Front", ml: "മുന്നിൽ" },
+                    { en: "Back", ml: "പിന്നിൽ" },
+                    { en: "Middle", ml: "നടുവിൽ" },
+                    { en: "Corner", ml: "മൂല" },
+                    { en: "Side", ml: "വശം" },
+                    { en: "Top", ml: "മുകൾഭാഗം" },
+                    { en: "Bottom", ml: "അടിഭാഗം" },
+                    { en: "Big", ml: "വലിയ" },
+                    { en: "Small", ml: "ചെറിയ" },
+                    { en: "Tall", ml: "ഉയരമുള്ള" },
+                    { en: "Short", ml: "ചെറിയ / കുറിയ" },
+                    { en: "Long", ml: "നീളമുള്ള" },
+                    { en: "Wide", ml: "വീതിയുള്ള" },
+                    { en: "Narrow", ml: "ഇടുങ്ങിയ" },
+                    { en: "Heavy", ml: "ഭാരമുള്ള" },
+                    { en: "Soft", ml: "മൃദുവായ" },
+                    { en: "Hard", ml: "കടുപ്പമുള്ള" },
+                    { en: "Smooth", ml: "മിനുസമുള്ള" },
+                    { en: "Rough", ml: "പരുക്കൻ" },
+                    { en: "Wet", ml: "നനഞ്ഞ" },
+                    { en: "Dry", ml: "ഉണങ്ങിയ" },
+                    { en: "Warm", ml: "ഇളം ചൂടുള്ള" },
+                    { en: "Cool", ml: "തണുത്ത" },
+                    { en: "Fast", ml: "വേഗമുള്ള" },
+                    { en: "Slow", ml: "പതുക്കെയുള്ള" },
+                    { en: "Easy", ml: "എളുപ്പമുള്ള" },
+                    { en: "Difficult", ml: "ബുദ്ധിമുട്ടുള്ള" },
+                    { en: "Simple", ml: "ലളിതമായ" },
+                    { en: "Clear", ml: "വ്യക്തമായ" },
+                    { en: "Bright", ml: "തെളിച്ചമുള്ള" },
+                    { en: "Loud", ml: "ഉച്ചത്തിലുള്ള" },
+                    { en: "Quiet", ml: "ശാന്തമായ" },
+                    { en: "Busy", ml: "തിരക്കുള്ള" },
+                    { en: "Free", ml: "സ്വതന്ത്രമായ / സൗജന്യ" },
+                    { en: "Full", ml: "നിറഞ്ഞ" },
+                    { en: "Empty", ml: "ശൂന്യമായ" },
+                    { en: "New", ml: "പുതിയ" },
+                    { en: "Old", ml: "പഴയ" },
+                    { en: "Young", ml: "ചെറുപ്പമായ" },
+                    { en: "Rich", ml: "സമ്പന്നമായ" },
+                    { en: "Poor", ml: "ദരിദ്രമായ" },
+                    { en: "Strong", ml: "ശക്തമായ" },
+                    { en: "Weak", ml: "ദുർബലമായ" },
+                    { en: "Brave", ml: "ധൈര്യമുള്ള" },
+                    { en: "Kind", ml: "ദയയുള്ള" },
+                    { en: "Polite", ml: "വിനയമുള്ള" },
+                    { en: "Honest", ml: "സത്യസന്ധമായ" },
+                    { en: "Careful", ml: "ശ്രദ്ധയുള്ള" },
+                    { en: "Safe", ml: "സുരക്ഷിതമായ" },
+                    { en: "Danger", ml: "അപകടം" },
+                    { en: "Ready", ml: "തയ്യാറായ" },
+                    { en: "Sure", ml: "തീർച്ചയായ" },
+                    { en: "Same", ml: "അതേ" },
+                    { en: "Different", ml: "വ്യത്യസ്തമായ" },
+                    { en: "Important", ml: "പ്രധാനപ്പെട്ട" },
+                    { en: "Useful", ml: "ഉപകാരപ്രദമായ" },
+                    { en: "Beautiful", ml: "സുന്ദരമായ" },
+                    { en: "Ugly", ml: "വിരൂപമായ" },
+                    { en: "Fun", ml: "രസകരമായ" },
+                    { en: "Boring", ml: "വിരസമായ" },
+                    { en: "Noise", ml: "ശബ്ദം / ബഹളം" },
+                    { en: "Silence", ml: "നിശ്ശബ്ദത" },
+                    { en: "Laugh", ml: "ചിരി" },
+                    { en: "Cry", ml: "കരച്ചിൽ" },
+                    { en: "Fear", ml: "ഭയം" },
+                    { en: "Anger", ml: "കോപം" },
+                    { en: "Patience", ml: "ക്ഷമ" },
+                    { en: "Courage", ml: "ധൈര്യം" },
+                    { en: "Peace", ml: "സമാധാനം" },
+                    { en: "Freedom", ml: "സ്വാതന്ത്ര്യം" },
+                    { en: "Habit", ml: "ശീലം" },
+                    { en: "Reason", ml: "കാരണം" },
+                    { en: "Choice", ml: "തിരഞ്ഞെടുപ്പ്" },
+                    { en: "Chance", ml: "അവസരം" },
+                    { en: "Change", ml: "മാറ്റം" },
+                    { en: "Effort", ml: "പരിശ്രമം" },
+                    { en: "Idea", ml: "ആശയം" },
+                    { en: "Advice", ml: "ഉപദേശം" },
+                    { en: "Story", ml: "കഥ" },
+                    { en: "News", ml: "വാർത്ത" },
+                    { en: "Voice", ml: "ശബ്ദം / സ്വരം" },
+                    { en: "Word", ml: "വാക്ക്" },
+                    { en: "Name", ml: "പേര്" },
+                    { en: "Place", ml: "സ്ഥലം" },
+                    { en: "Thing", ml: "വസ്തു" },
+                    { en: "Call", ml: "വിളിക്കുക" },
+                    { en: "Meet", ml: "കാണുക / സന്ധിക്കുക" },
+                    { en: "Bring", ml: "കൊണ്ടുവരിക" },
+                    { en: "Send", ml: "അയയ്ക്കുക" },
+                    { en: "Move", ml: "നീങ്ങുക" },
+                    { en: "Run", ml: "ഓടുക" },
+                    { en: "Jump", ml: "ചാടുക" },
+                    { en: "Fall", ml: "വീഴുക" },
+                    { en: "Hold", ml: "പിടിക്കുക" },
+                    { en: "Push", ml: "തള്ളുക" },
+                    { en: "Pull", ml: "വലിക്കുക" },
+                    { en: "Carry", ml: "ചുമക്കുക" },
+                    { en: "Throw", ml: "എറിയുക" },
+                    { en: "Catch", ml: "പിടികൂടുക" },
+                    { en: "Turn", ml: "തിരിയുക" },
+                    { en: "Enter", ml: "പ്രവേശിക്കുക" },
+                    { en: "Exit", ml: "പുറത്തുപോകുക" },
+                    { en: "Finish", ml: "പൂർത്തിയാക്കുക" },
+                    { en: "Remember", ml: "ഓർമ്മിക്കുക" },
+                    { en: "Forget", ml: "മറക്കുക" },
+                    { en: "Choose", ml: "തിരഞ്ഞെടുക്കുക" },
+                    { en: "Try", ml: "ശ്രമിക്കുക" }
+                ]
+            },
+            {
+                id: "education",
+                title: "Education",
+                subtitle: "Academic vocabulary",
+                words: [
+                    { en: "Knowledge", ml: "അറിവ്" },
+                    { en: "School", ml: "വിദ്യാലയം / സ്കൂൾ" },
+                    { en: "College", ml: "കോളേജ് / കലാലയം" },
+                    { en: "University", ml: "സർവ്വകലാശാല" },
+                    { en: "Classroom", ml: "ക്ലാസ് മുറി" },
+                    { en: "Teacher", ml: "അധ്യാപകൻ / അധ്യാപിക" },
+                    { en: "Student", ml: "വിദ്യാർത്ഥി" },
+                    { en: "Principal", ml: "പ്രധാനാധ്യാപകൻ / പ്രിൻസിപ്പൽ" },
+                    { en: "Professor", ml: "പ്രൊഫസർ" },
+                    { en: "Lecturer", ml: "അധ്യാപകൻ / ലക്ചറർ" },
+                    { en: "Book", ml: "പുസ്തകം" },
+                    { en: "Textbook", ml: "പാഠപുസ്തകം" },
+                    { en: "Notebook", ml: "നോട്ട്ബുക്ക്" },
+                    { en: "Page", ml: "താൾ / പേജ്" },
+                    { en: "Chapter", ml: "അധ്യായം" },
+                    { en: "Lesson", ml: "പാഠം" },
+                    { en: "Library", ml: "വായനശാല / ലൈബ്രറി" },
+                    { en: "Dictionary", ml: "നിഘണ്ടു" },
+                    { en: "Pen", ml: "പേന" },
+                    { en: "Pencil", ml: "പെൻസിൽ" },
+                    { en: "Eraser", ml: "റബ്ബർ / മായ്ക്കാനുള്ളത്" },
+                    { en: "Ruler", ml: "അളവുകോൽ / സ്കെയിൽ" },
+                    { en: "Blackboard", ml: "കറുത്ത ബോർഡ്" },
+                    { en: "Chalk", ml: "ചോക്ക്" },
+                    { en: "Desk", ml: "ഡെസ്ക് / എഴുത്തുമേശ" },
+                    { en: "Exam", ml: "പരീക്ഷ" },
+                    { en: "Test", ml: "പരിശോധന / ടെസ്റ്റ്" },
+                    { en: "Quiz", ml: "ക്വിസ് / ചോദ്യോത്തരം" },
+                    { en: "Result", ml: "ഫലം" },
+                    { en: "Grade", ml: "ഗ്രേഡ് / നിലവാരം" },
+                    { en: "Mark", ml: "മാർക്ക് / അങ്കം" },
+                    { en: "Score", ml: "സ്കോർ / ലഭിച്ച അങ്കം" },
+                    { en: "Pass", ml: "വിജയിക്കുക" },
+                    { en: "Fail", ml: "പരാജയപ്പെടുക" },
+                    { en: "Subject", ml: "വിഷയം" },
+                    { en: "Mathematics", ml: "ഗണിതശാസ്ത്രം" },
+                    { en: "Science", ml: "ശാസ്ത്രം" },
+                    { en: "Physics", ml: "ഭൗതികശാസ്ത്രം" },
+                    { en: "Chemistry", ml: "രസതന്ത്രം" },
+                    { en: "Biology", ml: "ജീവശാസ്ത്രം" },
+                    { en: "History", ml: "ചരിത്രം" },
+                    { en: "Geography", ml: "ഭൂമിശാസ്ത്രം" },
+                    { en: "Literature", ml: "സാഹിത്യം" },
+                    { en: "Language", ml: "ഭാഷ" },
+                    { en: "Grammar", ml: "വ്യാകരണം" },
+                    { en: "Vocabulary", ml: "പദസമ്പത്ത്" },
+                    { en: "Essay", ml: "ഉപന്യാസം" },
+                    { en: "Paragraph", ml: "ഖണ്ഡിക" },
+                    { en: "Sentence", ml: "വാക്യം" },
+                    { en: "Question", ml: "ചോദ്യം" },
+                    { en: "Answer", ml: "ഉത്തരം" },
+                    { en: "Example", ml: "ഉദാഹരണം" },
+                    { en: "Meaning", ml: "അർത്ഥം" },
+                    { en: "Definition", ml: "നിർവ്വചനം" },
+                    { en: "Homework", ml: "ഗൃഹപാഠം" },
+                    { en: "Assignment", ml: "അസൈൻമെന്റ് / ചുമതല" },
+                    { en: "Project", ml: "പദ്ധതി / പ്രോജക്ട്" },
+                    { en: "Research", ml: "ഗവേഷണം" },
+                    { en: "Study", ml: "പഠനം" },
+                    { en: "Learn", ml: "പഠിക്കുക" },
+                    { en: "Read", ml: "വായിക്കുക" },
+                    { en: "Write", ml: "എഴുതുക" },
+                    { en: "Listen", ml: "ശ്രദ്ധിച്ചു കേൾക്കുക" },
+                    { en: "Practice", ml: "പരിശീലനം" },
+                    { en: "Revision", ml: "ആവർത്തന പഠനം" },
+                    { en: "Memory", ml: "ഓർമ്മ" },
+                    { en: "Understand", ml: "മനസ്സിലാക്കുക" },
+                    { en: "Explain", ml: "വിശദീകരിക്കുക" },
+                    { en: "Formula", ml: "സൂത്രവാക്യം" },
+                    { en: "Equation", ml: "സമവാക്യം" },
+                    { en: "Experiment", ml: "പരീക്ഷണം" },
+                    { en: "Laboratory", ml: "പരീക്ഷണശാല" },
+                    { en: "Syllabus", ml: "പാഠ്യപദ്ധതി" },
+                    { en: "Curriculum", ml: "പഠനക്രമം" },
+                    { en: "Semester", ml: "സെമസ്റ്റർ" },
+                    { en: "Course", ml: "കോഴ്സ്" },
+                    { en: "Degree", ml: "ബിരുദം" },
+                    { en: "Diploma", ml: "ഡിപ്ലോമ" },
+                    { en: "Certificate", ml: "സർട്ടിഫിക്കറ്റ് / സാക്ഷ്യപത്രം" },
+                    { en: "Scholarship", ml: "സ്കോളർഷിപ്പ് / വിദ്യാഭ്യാസ സഹായം" },
+                    { en: "Admission", ml: "പ്രവേശനം" },
+                    { en: "Fee", ml: "ഫീസ്" },
+                    { en: "Attendance", ml: "ഹാജർ" },
+                    { en: "Discipline", ml: "അച്ചടക്കം" },
+                    { en: "Education", ml: "വിദ്യാഭ്യാസം" },
+                    { en: "Skill", ml: "കഴിവ് / നൈപുണ്യം" },
+                    { en: "Talent", ml: "പ്രതിഭ" },
+                    { en: "Training", ml: "പരിശീലനം" },
+                    { en: "Workshop", ml: "ശില്പശാല" },
+                    { en: "Seminar", ml: "സെമിനാർ / ചർച്ചായോഗം" },
+                    { en: "Lecture", ml: "പ്രഭാഷണം" },
+                    { en: "Notes", ml: "കുറിപ്പുകൾ" },
+                    { en: "Summary", ml: "സംഗ്രഹം" },
+                    { en: "Conclusion", ml: "ഉപസംഹാരം" },
+                    { en: "Thesis", ml: "പ്രബന്ധം" },
+                    { en: "Journal", ml: "ജേണൽ / ആനുകാലികം" },
+                    { en: "Graduation", ml: "ബിരുദദാനം" },
+                    { en: "Classmate", ml: "സഹപാഠി" },
+                    { en: "Uniform", ml: "യൂണിഫോം / ഏകീകൃത വേഷം" },
+                    { en: "Timetable", ml: "സമയപ്പട്ടിക" },
+                    { en: "Campus", ml: "കലാലയ വളപ്പ് / ക്യാമ്പസ്" },
+                    { en: "Hostel", ml: "ഹോസ്റ്റൽ / താമസശാല" },
+                    { en: "Holiday", ml: "അവധിദിനം" },
+                    { en: "Wisdom", ml: "വിവേകം" },
+                    { en: "Success", ml: "വിജയം" },
+                    { en: "Kindergarten", ml: "ശിശുവിദ്യാലയം" },
+                    { en: "Primary School", ml: "പ്രാഥമിക വിദ്യാലയം" },
+                    { en: "High School", ml: "ഹൈസ്കൂൾ" },
+                    { en: "Academy", ml: "അക്കാദമി / പഠനകേന്ദ്രം" },
+                    { en: "Institute", ml: "സ്ഥാപനം / ഇൻസ്റ്റിറ്റ്യൂട്ട്" },
+                    { en: "Tutor", ml: "സ്വകാര്യ അധ്യാപകൻ" },
+                    { en: "Mentor", ml: "മാർഗ്ഗദർശി" },
+                    { en: "Headmaster", ml: "പ്രധാനാധ്യാപകൻ" },
+                    { en: "Librarian", ml: "ലൈബ്രേറിയൻ" },
+                    { en: "Examiner", ml: "പരീക്ഷകൻ" },
+                    { en: "Scholar", ml: "പണ്ഡിതൻ / വിദ്യാർത്ഥി" },
+                    { en: "Graduate", ml: "ബിരുദധാരി" },
+                    { en: "Alumni", ml: "പൂർവ്വവിദ്യാർത്ഥികൾ" },
+                    { en: "Freshman", ml: "ഒന്നാം വർഷ വിദ്യാർത്ഥി" },
+                    { en: "Senior", ml: "മുതിർന്ന വിദ്യാർത്ഥി" },
+                    { en: "Junior", ml: "താഴ്ന്ന ക്ലാസിലെ വിദ്യാർത്ഥി" },
+                    { en: "Group Study", ml: "കൂട്ടായ പഠനം" },
+                    { en: "Tuition", ml: "ട്യൂഷൻ / അധികപഠനം" },
+                    { en: "Coaching", ml: "പരിശീലനം / കോച്ചിംഗ്" },
+                    { en: "Alphabet", ml: "അക്ഷരമാല" },
+                    { en: "Letter", ml: "അക്ഷരം" },
+                    { en: "Vowel", ml: "സ്വരാക്ഷരം" },
+                    { en: "Consonant", ml: "വ്യഞ്ജനാക്ഷരം" },
+                    { en: "Syllable", ml: "അക്ഷരഖണ്ഡം" },
+                    { en: "Spelling", ml: "അക്ഷരവിന്യാസം" },
+                    { en: "Pronunciation", ml: "ഉച്ചാരണം" },
+                    { en: "Synonym", ml: "പര്യായപദം" },
+                    { en: "Antonym", ml: "വിപരീതപദം" },
+                    { en: "Proverb", ml: "പഴഞ്ചൊല്ല്" },
+                    { en: "Idiom", ml: "ശൈലി" },
+                    { en: "Poetry", ml: "കവിത" },
+                    { en: "Prose", ml: "ഗദ്യം" },
+                    { en: "Novel", ml: "നോവൽ" },
+                    { en: "Drama", ml: "നാടകം" },
+                    { en: "Biography", ml: "ജീവചരിത്രം" },
+                    { en: "Author", ml: "ഗ്രന്ഥകാരൻ / എഴുത്തുകാരൻ" },
+                    { en: "Translator", ml: "പരിഭാഷകൻ" },
+                    { en: "Translation", ml: "പരിഭാഷ" },
+                    { en: "Algebra", ml: "ബീജഗണിതം" },
+                    { en: "Geometry", ml: "ജ്യാമിതി" },
+                    { en: "Calculus", ml: "കലനം / കാൽക്കുലസ്" },
+                    { en: "Statistics", ml: "സ്ഥിതിവിവരക്കണക്ക്" },
+                    { en: "Addition", ml: "സങ്കലനം / കൂട്ടൽ" },
+                    { en: "Subtraction", ml: "വ്യവകലനം / കുറയ്ക്കൽ" },
+                    { en: "Multiplication", ml: "ഗുണനം" },
+                    { en: "Division", ml: "ഹരണം" },
+                    { en: "Fraction", ml: "ഭിന്നസംഖ്യ" },
+                    { en: "Decimal", ml: "ദശാംശം" },
+                    { en: "Percentage", ml: "ശതമാനം" },
+                    { en: "Number", ml: "സംഖ്യ" },
+                    { en: "Triangle", ml: "ത്രികോണം" },
+                    { en: "Circle", ml: "വൃത്തം" },
+                    { en: "Square", ml: "ചതുരം / സമചതുരം" },
+                    { en: "Angle", ml: "കോൺ" },
+                    { en: "Graph", ml: "രേഖാചിത്രം / ഗ്രാഫ്" },
+                    { en: "Diagram", ml: "ചിത്രം / ഡയഗ്രം" },
+                    { en: "Chart", ml: "പട്ടിക / ചാർട്ട്" },
+                    { en: "Economics", ml: "സാമ്പത്തികശാസ്ത്രം" },
+                    { en: "Sociology", ml: "സാമൂഹികശാസ്ത്രം" },
+                    { en: "Psychology", ml: "മനഃശാസ്ത്രം" },
+                    { en: "Philosophy", ml: "തത്ത്വശാസ്ത്രം" },
+                    { en: "Civics", ml: "പൗരധർമ്മം" },
+                    { en: "Astronomy", ml: "ജ്യോതിശ്ശാസ്ത്രം" },
+                    { en: "Microscope", ml: "സൂക്ഷ്മദർശിനി" },
+                    { en: "Telescope", ml: "ദൂരദർശിനി" },
+                    { en: "Globe", ml: "ഭൂഗോള മാതൃക" },
+                    { en: "Atlas", ml: "ഭൂപട പുസ്തകം" },
+                    { en: "Encyclopedia", ml: "വിജ്ഞാനകോശം" },
+                    { en: "Compass", ml: "കോമ്പസ്" },
+                    { en: "Protractor", ml: "കോൺമാപിനി" },
+                    { en: "Calculator", ml: "കാൽക്കുലേറ്റർ / ഗണനയന്ത്രം" },
+                    { en: "Projector", ml: "പ്രൊജക്ടർ" },
+                    { en: "Whiteboard", ml: "വെള്ള ബോർഡ്" },
+                    { en: "Marker", ml: "മാർക്കർ പേന" },
+                    { en: "Crayon", ml: "മെഴുകുനിറം / ക്രയോൺ" },
+                    { en: "Highlighter", ml: "ഹൈലൈറ്റർ" },
+                    { en: "Sharpener", ml: "പെൻസിൽ മൂർച്ചയാക്കുന്നത്" },
+                    { en: "Schoolbag", ml: "സ്കൂൾ ബാഗ്" },
+                    { en: "Bulletin Board", ml: "അറിയിപ്പ് പലക" },
+                    { en: "Auditorium", ml: "സഭാഹാളം / ഓഡിറ്റോറിയം" },
+                    { en: "Playground", ml: "കളിസ്ഥലം" },
+                    { en: "Canteen", ml: "ഭക്ഷണശാല / ക്യാന്റീൻ" },
+                    { en: "Period", ml: "ക്ലാസ് സമയം / പിരീഡ്" },
+                    { en: "Recess", ml: "ഇടവേള" },
+                    { en: "Assembly", ml: "പ്രാർത്ഥനാസംഗമം / അസംബ്ലി" },
+                    { en: "Enrollment", ml: "നാമനിർദ്ദേശം / പ്രവേശനം" },
+                    { en: "Registration", ml: "പേരുചേർക്കൽ" },
+                    { en: "Roll Number", ml: "റോൾ നമ്പർ" },
+                    { en: "Identity Card", ml: "തിരിച്ചറിയൽ കാർഡ്" },
+                    { en: "Progress Card", ml: "പുരോഗതി പട്ടിക" },
+                    { en: "Mark Sheet", ml: "മാർക്ക് പട്ടിക" },
+                    { en: "Transcript", ml: "പഠനരേഖ" },
+                    { en: "Distinction", ml: "ഉന്നത വിജയം" },
+                    { en: "Merit", ml: "യോഗ്യത / മെറിറ്റ്" },
+                    { en: "Rank", ml: "സ്ഥാനം / റാങ്ക്" },
+                    { en: "Award", ml: "പുരസ്കാരം" },
+                    { en: "Medal", ml: "മെഡൽ / പതക്കം" },
+                    { en: "Trophy", ml: "ട്രോഫി / വിജയകപ്പ" },
+                    { en: "Competition", ml: "മത്സരം" },
+                    { en: "Debate", ml: "സംവാദം" },
+                    { en: "Elocution", ml: "പ്രസംഗം" },
+                    { en: "Presentation", ml: "അവതരണം" },
+                    { en: "Discussion", ml: "ചർച്ച" },
+                    { en: "Analysis", ml: "വിശകലനം" },
+                    { en: "Hypothesis", ml: "അനുമാനം / സിദ്ധാന്തസങ്കൽപം" },
+                    { en: "Theory", ml: "സിദ്ധാന്തം" },
+                    { en: "Concept", ml: "ആശയം / സങ്കൽപം" },
+                    { en: "Topic", ml: "വിഷയം" },
+                    { en: "Module", ml: "പാഠഭാഗം / മൊഡ്യൂൾ" },
+                    { en: "Unit", ml: "യൂണിറ്റ് / ഘടകം" },
+                    { en: "Bibliography", ml: "ഗ്രന്ഥസൂചി" },
+                    { en: "Reference", ml: "ആധാരം / അവലംബം" },
+                    { en: "Citation", ml: "ഉദ്ധരണി / അവലംബക്കുറിപ്പ്" },
+                    { en: "Plagiarism", ml: "സാഹിത്യമോഷണം" },
+                    { en: "Oral Exam", ml: "വാചാപരീക്ഷ" },
+                    { en: "Practical Exam", ml: "പ്രായോഗിക പരീക്ഷ" },
+                    { en: "Mock Test", ml: "മാതൃകാ പരീക്ഷ" },
+                    { en: "Hall Ticket", ml: "പ്രവേശന ടിക്കറ്റ്" },
+                    { en: "Revaluation", ml: "പുനർമൂല്യനിർണ്ണയം" },
+                    { en: "Convocation", ml: "ബിരുദദാന ചടങ്ങ്" },
+                    { en: "Literacy", ml: "സാക്ഷരത" },
+                    { en: "Curiosity", ml: "ജിജ്ഞാസ" }
+                ]
+            },
+            {
+                id: "business",
+                title: "Business",
+                subtitle: "Business terminology",
+                words: [
+                    { en: "Profit", ml: "ലാഭം" },
+                    { en: "Loss", ml: "നഷ്ടം" },
+                    { en: "Revenue", ml: "വരുമാനം" },
+                    { en: "Income", ml: "ആദായം" },
+                    { en: "Expense", ml: "ചെലവ്" },
+                    { en: "Budget", ml: "ബജറ്റ് / വരവ്-ചെലവ് കണക്ക്" },
+                    { en: "Capital", ml: "മൂലധനം" },
+                    { en: "Investment", ml: "നിക്ഷേപം" },
+                    { en: "Investor", ml: "നിക്ഷേപകൻ" },
+                    { en: "Share", ml: "ഓഹരി" },
+                    { en: "Dividend", ml: "ലാഭവിഹിതം" },
+                    { en: "Asset", ml: "സ്വത്ത് / ആസ്തി" },
+                    { en: "Liability", ml: "ബാധ്യത" },
+                    { en: "Debt", ml: "കടം" },
+                    { en: "Loan", ml: "വായ്പ" },
+                    { en: "Interest", ml: "പലിശ" },
+                    { en: "Tax", ml: "നികുതി" },
+                    { en: "Audit", ml: "കണക്കുപരിശോധന" },
+                    { en: "Account", ml: "കണക്ക് / അക്കൗണ്ട്" },
+                    { en: "Balance", ml: "ബാക്കി / നീക്കിയിരിപ്പ്" },
+                    { en: "Invoice", ml: "ബിൽ / ഇൻവോയ്സ്" },
+                    { en: "Receipt", ml: "രസീത്" },
+                    { en: "Payment", ml: "പണമടയ്ക്കൽ" },
+                    { en: "Refund", ml: "പണം തിരിച്ചുകൊടുക്കൽ" },
+                    { en: "Price", ml: "വില" },
+                    { en: "Cost", ml: "ചെലവ് / വില" },
+                    { en: "Value", ml: "മൂല്യം" },
+                    { en: "Discount", ml: "കിഴിവ്" },
+                    { en: "Offer", ml: "വാഗ്ദാനം / ഓഫർ" },
+                    { en: "Deal", ml: "ഇടപാട്" },
+                    { en: "Contract", ml: "കരാർ" },
+                    { en: "Agreement", ml: "ഉടമ്പടി" },
+                    { en: "Partnership", ml: "പങ്കാളിത്തം" },
+                    { en: "Partner", ml: "പങ്കാളി" },
+                    { en: "Company", ml: "കമ്പനി / സ്ഥാപനം" },
+                    { en: "Enterprise", ml: "സംരംഭം" },
+                    { en: "Startup", ml: "നവസംരംഭം / സ്റ്റാർട്ടപ്പ്" },
+                    { en: "Owner", ml: "ഉടമ" },
+                    { en: "Founder", ml: "സ്ഥാപകൻ" },
+                    { en: "Customer", ml: "ഉപഭോക്താവ്" },
+                    { en: "Client", ml: "ഇടപാടുകാരൻ" },
+                    { en: "Consumer", ml: "ഉപയോക്താവ്" },
+                    { en: "Supplier", ml: "വിതരണക്കാരൻ" },
+                    { en: "Vendor", ml: "വിൽപ്പനക്കാരൻ" },
+                    { en: "Distributor", ml: "വിതരണ ഏജന്റ്" },
+                    { en: "Retail", ml: "ചില്ലറ വ്യാപാരം" },
+                    { en: "Wholesale", ml: "മൊത്തവ്യാപാരം" },
+                    { en: "Market", ml: "വിപണി" },
+                    { en: "Demand", ml: "ആവശ്യകത / ഡിമാൻഡ്" },
+                    { en: "Supply", ml: "വിതരണം / സപ്ലൈ" },
+                    { en: "Trade", ml: "വ്യാപാരം" },
+                    { en: "Export", ml: "കയറ്റുമതി" },
+                    { en: "Import", ml: "ഇറക്കുമതി" },
+                    { en: "Product", ml: "ഉൽപ്പന്നം" },
+                    { en: "Service", ml: "സേവനം" },
+                    { en: "Quality", ml: "ഗുണനിലവാരം" },
+                    { en: "Quantity", ml: "അളവ്" },
+                    { en: "Brand", ml: "ബ്രാൻഡ് / വ്യാപാര മുദ്ര" },
+                    { en: "Logo", ml: "ലോഗോ / ചിഹ്നം" },
+                    { en: "Marketing", ml: "വിപണനം" },
+                    { en: "Advertising", ml: "പരസ്യം ചെയ്യൽ" },
+                    { en: "Sales", ml: "വിൽപ്പന" },
+                    { en: "Purchase", ml: "വാങ്ങൽ" },
+                    { en: "Order", ml: "ഓർഡർ / ആവശ്യം" },
+                    { en: "Delivery", ml: "വിതരണം / എത്തിക്കൽ" },
+                    { en: "Stock", ml: "സ്റ്റോക്ക് / ശേഖരം" },
+                    { en: "Inventory", ml: "ചരക്കുപട്ടിക" },
+                    { en: "Warehouse", ml: "ഗോഡൗൺ / സംഭരണശാല" },
+                    { en: "Production", ml: "ഉൽപ്പാദനം" },
+                    { en: "Factory", ml: "ഫാക്ടറി / വ്യവസായശാല" },
+                    { en: "Industry", ml: "വ്യവസായം" },
+                    { en: "Strategy", ml: "തന്ത്രം" },
+                    { en: "Plan", ml: "പദ്ധതി" },
+                    { en: "Goal", ml: "ലക്ഷ്യം" },
+                    { en: "Growth", ml: "വളർച്ച" },
+                    { en: "Expansion", ml: "വികാസം" },
+                    { en: "Merger", ml: "ലയനം" },
+                    { en: "Competition", ml: "മത്സരം" },
+                    { en: "Competitor", ml: "എതിരാളി / മത്സരാർത്ഥി" },
+                    { en: "Risk", ml: "അപകടസാധ്യത" },
+                    { en: "Guarantee", ml: "ഉറപ്പ് / ഗ്യാരണ്ടി" },
+                    { en: "Warranty", ml: "വാറന്റി" },
+                    { en: "Insurance", ml: "ഇൻഷുറൻസ് / പരിരക്ഷ" },
+                    { en: "Credit", ml: "കടം / ക്രെഡിറ്റ്" },
+                    { en: "Debit", ml: "ഡെബിറ്റ് / ചെലവുകുറി" },
+                    { en: "Currency", ml: "നാണയം / കറൻസി" },
+                    { en: "Commission", ml: "കമ്മീഷൻ" },
+                    { en: "Broker", ml: "ഇടനിലക്കാരൻ" },
+                    { en: "Negotiation", ml: "ചർച്ച / വിലപേശൽ" },
+                    { en: "Proposal", ml: "നിർദ്ദേശം / പ്രൊപ്പോസൽ" },
+                    { en: "Quotation", ml: "വിലനിർണ്ണയ പട്ടിക" },
+                    { en: "Tender", ml: "ടെൻഡർ / ദർഘാസ്" },
+                    { en: "License", ml: "ലൈസൻസ് / അനുമതിപത്രം" },
+                    { en: "Registration", ml: "രജിസ്ട്രേഷൻ" },
+                    { en: "Patent", ml: "പേറ്റന്റ് / കണ്ടുപിടിത്ത അവകാശം" },
+                    { en: "Trademark", ml: "ട്രേഡ്‌മാർക്ക് / വ്യാപാര ചിഹ്നം" },
+                    { en: "Franchise", ml: "ഫ്രാഞ്ചൈസി" },
+                    { en: "Branch", ml: "ശാഖ" },
+                    { en: "Headquarters", ml: "ആസ്ഥാനം" },
+                    { en: "Board", ml: "ഭരണസമിതി" },
+                    { en: "Stakeholder", ml: "പങ്കാളി / താല്പര്യമുള്ള കക്ഷി" },
+                    { en: "Turnover", ml: "വിറ്റുവരവ്" },
+                    { en: "Economy", ml: "സമ്പദ്‌വ്യവസ്ഥ" },
+                    { en: "Inflation", ml: "പണപ്പെരുപ്പം" },
+                    { en: "Transaction", ml: "ധനകാര്യ ഇടപാട്" },
+                    { en: "Deflation", ml: "പണച്ചുരുക്കം" },
+                    { en: "Recession", ml: "സാമ്പത്തിക മാന്ദ്യം" },
+                    { en: "Bankruptcy", ml: "പാപ്പരത്തം" },
+                    { en: "Liquidity", ml: "പണലഭ്യത" },
+                    { en: "Equity", ml: "ഓഹരിമൂല്യം" },
+                    { en: "Bond", ml: "കടപ്പത്രം / ബോണ്ട്" },
+                    { en: "Stock Market", ml: "ഓഹരി വിപണി" },
+                    { en: "Portfolio", ml: "നിക്ഷേപ പട്ടിക" },
+                    { en: "Mutual Fund", ml: "മ്യൂച്വൽ ഫണ്ട്" },
+                    { en: "Collateral", ml: "ഈട്" },
+                    { en: "Mortgage", ml: "പണയ വായ്പ" },
+                    { en: "Installment", ml: "തവണ" },
+                    { en: "Cash Flow", ml: "പണപ്രവാഹം" },
+                    { en: "Gross Profit", ml: "മൊത്ത ലാഭം" },
+                    { en: "Net Profit", ml: "അറ്റാദായം" },
+                    { en: "Margin", ml: "ലാഭവിഹിതം / മാർജിൻ" },
+                    { en: "Overhead", ml: "പൊതുചെലവുകൾ" },
+                    { en: "Depreciation", ml: "മൂല്യത്തേയ്മാനം" },
+                    { en: "Valuation", ml: "മൂല്യനിർണ്ണയം" },
+                    { en: "Accounting", ml: "കണക്കെഴുത്ത്" },
+                    { en: "Ledger", ml: "കണക്കുപുസ്തകം / ലെഡ്ജർ" },
+                    { en: "Balance Sheet", ml: "ധനസ്ഥിതി പട്ടിക" },
+                    { en: "Fiscal Year", ml: "സാമ്പത്തിക വർഷം" },
+                    { en: "Quarter", ml: "ത്രൈമാസം" },
+                    { en: "Forecast", ml: "പ്രവചനം / മുന്നറിവ്" },
+                    { en: "Tariff", ml: "ചുങ്കം / നികുതി" },
+                    { en: "Customs Duty", ml: "ഇറക്കുമതി നികുതി" },
+                    { en: "Subsidy", ml: "സബ്സിഡി / സാമ്പത്തിക സഹായം" },
+                    { en: "Grant", ml: "ധനസഹായം" },
+                    { en: "Fund", ml: "നിധി / ഫണ്ട്" },
+                    { en: "Sponsorship", ml: "സ്പോൺസർഷിപ്പ് / സഹായം" },
+                    { en: "Donation", ml: "സംഭാവന" },
+                    { en: "Monopoly", ml: "കുത്തക" },
+                    { en: "E-commerce", ml: "ഓൺലൈൻ വ്യാപാരം" },
+                    { en: "Subscription", ml: "വരിസംഖ്യ / സബ്സ്ക്രിപ്ഷൻ" },
+                    { en: "Membership", ml: "അംഗത്വം" },
+                    { en: "Loyalty", ml: "വിശ്വസ്തത" },
+                    { en: "Campaign", ml: "പ്രചാരണം" },
+                    { en: "Promotion", ml: "വിപണന പ്രചാരണം" },
+                    { en: "Slogan", ml: "മുദ്രാവാക്യം" },
+                    { en: "Brochure", ml: "ലഘുലേഖ" },
+                    { en: "Catalog", ml: "വസ്തുവിവരപ്പട്ടിക" },
+                    { en: "Sample", ml: "മാതൃക" },
+                    { en: "Launch", ml: "പുറത്തിറക്കൽ" },
+                    { en: "Survey", ml: "സർവേ / വിവരശേഖരണം" },
+                    { en: "Target Audience", ml: "ലക്ഷ്യ ഉപഭോക്താക്കൾ" },
+                    { en: "Positioning", ml: "വിപണി സ്ഥാനനിർണ്ണയം" },
+                    { en: "Packaging", ml: "പാക്കേജിംഗ് / പൊതിയൽ" },
+                    { en: "Shipping", ml: "ചരക്ക് അയയ്ക്കൽ" },
+                    { en: "Freight", ml: "ചരക്കുകൂലി" },
+                    { en: "Logistics", ml: "ചരക്കുഗതാഗത സംവിധാനം" },
+                    { en: "Supply Chain", ml: "വിതരണ ശൃംഖല" },
+                    { en: "Procurement", ml: "സംഭരണം" },
+                    { en: "Outsourcing", ml: "പുറംകരാർ" },
+                    { en: "Manufacturing", ml: "നിർമ്മാണം" },
+                    { en: "Assembly", ml: "ഘടകങ്ങൾ യോജിപ്പിക്കൽ" },
+                    { en: "Defect", ml: "കുറവ് / തകരാർ" },
+                    { en: "Inspection", ml: "പരിശോധന" },
+                    { en: "Standard", ml: "നിലവാര മാനദണ്ഡം" },
+                    { en: "Compliance", ml: "നിയമപാലനം" },
+                    { en: "Regulation", ml: "നിയന്ത്രണം / ചട്ടം" },
+                    { en: "Governance", ml: "ഭരണനിർവ്വഹണം" },
+                    { en: "Ethics", ml: "സദാചാരം / തൊഴിൽധർമ്മം" },
+                    { en: "Transparency", ml: "സുതാര്യത" },
+                    { en: "Accountability", ml: "ഉത്തരവാദിത്തബോധം" },
+                    { en: "Executive", ml: "ഉന്നത ഉദ്യോഗസ്ഥൻ" },
+                    { en: "Shareholder", ml: "ഓഹരിയുടമ" },
+                    { en: "Chairman", ml: "അധ്യക്ഷൻ / ചെയർമാൻ" },
+                    { en: "Consultant", ml: "ഉപദേശകൻ" },
+                    { en: "Contractor", ml: "കരാറുകാരൻ" },
+                    { en: "Agent", ml: "ഏജന്റ് / പ്രതിനിധി" },
+                    { en: "Dealer", ml: "ഡീലർ / വ്യാപാരി" },
+                    { en: "Merchant", ml: "കച്ചവടക്കാരൻ" },
+                    { en: "Shopkeeper", ml: "കടയുടമ" },
+                    { en: "Showroom", ml: "പ്രദർശനശാല" },
+                    { en: "Outlet", ml: "വിൽപ്പനകേന്ദ്രം" },
+                    { en: "Mall", ml: "വ്യാപാരസമുച്ചയം" },
+                    { en: "Auction", ml: "ലേലം" },
+                    { en: "Bid", ml: "ലേലവിളി" },
+                    { en: "Clause", ml: "വ്യവസ്ഥ / ഖണ്ഡിക" },
+                    { en: "Terms", ml: "നിബന്ധനകൾ" },
+                    { en: "Renewal", ml: "പുതുക്കൽ" },
+                    { en: "Cancellation", ml: "റദ്ദാക്കൽ" },
+                    { en: "Penalty", ml: "പിഴ" },
+                    { en: "Compensation", ml: "നഷ്ടപരിഹാരം" },
+                    { en: "Claim", ml: "അവകാശവാദം" },
+                    { en: "Dispute", ml: "തർക്കം" },
+                    { en: "Arbitration", ml: "മധ്യസ്ഥത" },
+                    { en: "Settlement", ml: "ഒത്തുതീർപ്പ്" },
+                    { en: "Acquisition", ml: "ഏറ്റെടുക്കൽ" },
+                    { en: "Subsidiary", ml: "ഉപസ്ഥാപനം" },
+                    { en: "Conglomerate", ml: "വ്യവസായ കൂട്ടായ്മ" },
+                    { en: "Corporation", ml: "കോർപ്പറേഷൻ" },
+                    { en: "Cooperative", ml: "സഹകരണ സംഘം" },
+                    { en: "Nonprofit", ml: "ലാഭേച്ഛയില്ലാത്ത സ്ഥാപനം" },
+                    { en: "Entrepreneur", ml: "സംരംഭകൻ" },
+                    { en: "Innovation", ml: "നൂതന ആശയം / നവീകരണം" },
+                    { en: "Prototype", ml: "ആദ്യ മാതൃക" },
+                    { en: "Milestone", ml: "നാഴികക്കല്ല്" },
+                    { en: "Benchmark", ml: "അളവുകോൽ / മാനദണ്ഡം" },
+                    { en: "KPI", ml: "പ്രകടന സൂചിക" },
+                    { en: "ROI", ml: "നിക്ഷേപ നേട്ടം" },
+                    { en: "Break-even", ml: "ലാഭനഷ്ടമില്ലാത്ത നില" },
+                    { en: "Cashback", ml: "പണം തിരികെ നൽകൽ" },
+                    { en: "Coupon", ml: "കൂപ്പൺ / കിഴിവ് ചിട്ട്" },
+                    { en: "Voucher", ml: "വൗച്ചർ" },
+                    { en: "Prepayment", ml: "മുൻകൂർ പണമടയ്ക്കൽ" },
+                    { en: "Arrears", ml: "കുടിശ്ശിക" },
+                    { en: "Cheque", ml: "ചെക്ക്" },
+                    { en: "Deposit", ml: "നിക്ഷേപം / ഡെപ്പോസിറ്റ്" },
+                    { en: "Withdrawal", ml: "പണം പിൻവലിക്കൽ" },
+                    { en: "Exchange Rate", ml: "വിനിമയ നിരക്ക്" },
+                    { en: "Bank", ml: "ബാങ്ക്" },
+                    { en: "Treasury", ml: "ഖജനാവ്" },
+                    { en: "Payroll Tax", ml: "ശമ്പള നികുതി" },
+                    { en: "Sales Tax", ml: "വിൽപ്പന നികുതി" },
+                    { en: "Import Tax", ml: "ഇറക്കുമതി ചുങ്കം" },
+                    { en: "Brokerage", ml: "ബ്രോക്കറേജ് / ദല്ലാൾ കൂലി" },
+                    { en: "Venture", ml: "സാഹസിക സംരംഭം" },
+                    { en: "Scaling", ml: "വലുതാക്കൽ / വിപുലീകരണം" },
+                    { en: "Downsizing", ml: "ചുരുക്കൽ" },
+                    { en: "Profitability", ml: "ലാഭക്ഷമത" }
+                ]
+            },
+            {
+                id: "technology",
+                title: "Technology",
+                subtitle: "Digital and technical words",
+                words: [
+                    { en: "Computer", ml: "കമ്പ്യൂട്ടർ" },
+                    { en: "Laptop", ml: "ലാപ്‌ടോപ്പ്" },
+                    { en: "Smartphone", ml: "സ്മാർട്ട്ഫോൺ" },
+                    { en: "Tablet", ml: "ടാബ്‌ലെറ്റ്" },
+                    { en: "Internet", ml: "ഇന്റർനെറ്റ്" },
+                    { en: "Website", ml: "വെബ്‌സൈറ്റ്" },
+                    { en: "Webpage", ml: "വെബ് പേജ്" },
+                    { en: "Browser", ml: "ബ്രൗസർ" },
+                    { en: "Search", ml: "തിരയുക" },
+                    { en: "Link", ml: "ലിങ്ക് / കണ്ണി" },
+                    { en: "Software", ml: "സോഫ്റ്റ്‌വെയർ" },
+                    { en: "Hardware", ml: "ഹാർഡ്‌വെയർ" },
+                    { en: "Application", ml: "ആപ്ലിക്കേഷൻ / ആപ്പ്" },
+                    { en: "Program", ml: "പ്രോഗ്രാം" },
+                    { en: "Code", ml: "കോഡ്" },
+                    { en: "Algorithm", ml: "അൽഗോരിതം" },
+                    { en: "Developer", ml: "ഡെവലപ്പർ / നിർമ്മാതാവ്" },
+                    { en: "Bug", ml: "പിശക് / ബഗ്" },
+                    { en: "Debug", ml: "പിശക് തിരുത്തുക" },
+                    { en: "Update", ml: "പുതുക്കൽ / അപ്ഡേറ്റ്" },
+                    { en: "Upgrade", ml: "നവീകരിക്കൽ" },
+                    { en: "Install", ml: "ഇൻസ്റ്റാൾ ചെയ്യുക" },
+                    { en: "Uninstall", ml: "നീക്കം ചെയ്യുക" },
+                    { en: "Download", ml: "ഡൗൺലോഡ് ചെയ്യുക" },
+                    { en: "Upload", ml: "അപ്‌ലോഡ് ചെയ്യുക" },
+                    { en: "File", ml: "ഫയൽ" },
+                    { en: "Folder", ml: "ഫോൾഡർ" },
+                    { en: "Data", ml: "വിവരം / ഡാറ്റ" },
+                    { en: "Database", ml: "വിവരശേഖരം / ഡാറ്റാബേസ്" },
+                    { en: "Backup", ml: "കരുതൽ ശേഖരം / ബാക്കപ്പ്" },
+                    { en: "Restore", ml: "പുനഃസ്ഥാപിക്കുക" },
+                    { en: "Storage", ml: "സംഭരണ ശേഷി" },
+                    { en: "Memory", ml: "മെമ്മറി / ഓർമ്മശേഷി" },
+                    { en: "Processor", ml: "പ്രൊസസ്സർ" },
+                    { en: "Chip", ml: "ചിപ്പ്" },
+                    { en: "Screen", ml: "സ്ക്രീൻ / തിരശ്ശീല" },
+                    { en: "Display", ml: "പ്രദർശനം / ഡിസ്പ്ലേ" },
+                    { en: "Keyboard", ml: "കീബോർഡ്" },
+                    { en: "Mouse", ml: "മൗസ്" },
+                    { en: "Printer", ml: "പ്രിന്റർ / അച്ചടി യന്ത്രം" },
+                    { en: "Scanner", ml: "സ്കാനർ" },
+                    { en: "Camera", ml: "ക്യാമറ" },
+                    { en: "Speaker", ml: "സ്പീക്കർ" },
+                    { en: "Microphone", ml: "മൈക്രോഫോൺ" },
+                    { en: "Headphones", ml: "ഹെഡ്‌ഫോൺ" },
+                    { en: "Charger", ml: "ചാർജർ" },
+                    { en: "Battery", ml: "ബാറ്ററി" },
+                    { en: "Cable", ml: "കേബിൾ / കമ്പി" },
+                    { en: "Sensor", ml: "സെൻസർ / സംവേദനി" },
+                    { en: "Network", ml: "ശൃംഖല / നെറ്റ്‌വർക്ക്" },
+                    { en: "Server", ml: "സെർവർ" },
+                    { en: "Cloud", ml: "ക്ലൗഡ് / ഓൺലൈൻ സംഭരണം" },
+                    { en: "Domain", ml: "ഡൊമെയ്ൻ" },
+                    { en: "Hosting", ml: "ഹോസ്റ്റിംഗ്" },
+                    { en: "Router", ml: "റൂട്ടർ" },
+                    { en: "Signal", ml: "സിഗ്നൽ / സന്ദേശം" },
+                    { en: "Bandwidth", ml: "ബാൻഡ്‌വിഡ്ത്ത്" },
+                    { en: "Bluetooth", ml: "ബ്ലൂടൂത്ത്" },
+                    { en: "Wireless", ml: "വയർലെസ് / കമ്പിയില്ലാത്ത" },
+                    { en: "Satellite", ml: "ഉപഗ്രഹം" },
+                    { en: "Password", ml: "രഹസ്യവാക്ക് / പാസ്‌വേഡ്" },
+                    { en: "Username", ml: "ഉപയോക്തൃനാമം" },
+                    { en: "Login", ml: "ലോഗിൻ / പ്രവേശിക്കുക" },
+                    { en: "Logout", ml: "ലോഗ്ഔട്ട് / പുറത്തുപോകുക" },
+                    { en: "Account", ml: "അക്കൗണ്ട്" },
+                    { en: "Security", ml: "സുരക്ഷ" },
+                    { en: "Privacy", ml: "സ്വകാര്യത" },
+                    { en: "Firewall", ml: "ഫയർവാൾ / സുരക്ഷാ മതിൽ" },
+                    { en: "Encryption", ml: "രഹസ്യലിപീകരണം" },
+                    { en: "Virus", ml: "വൈറസ്" },
+                    { en: "Malware", ml: "ക്ഷുദ്ര സോഫ്റ്റ്‌വെയർ" },
+                    { en: "Spam", ml: "അനാവശ്യ സന്ദേശം / സ്പാം" },
+                    { en: "Phishing", ml: "ഓൺലൈൻ തട്ടിപ്പ്" },
+                    { en: "Authentication", ml: "ആധികാരികത പരിശോധന" },
+                    { en: "Notification", ml: "അറിയിപ്പ്" },
+                    { en: "Settings", ml: "ക്രമീകരണങ്ങൾ" },
+                    { en: "Profile", ml: "പ്രൊഫൈൽ" },
+                    { en: "Interface", ml: "ഇന്റർഫേസ് / സമ്പർക്കമുഖം" },
+                    { en: "Menu", ml: "മെനു / പട്ടിക" },
+                    { en: "Button", ml: "ബട്ടൺ" },
+                    { en: "Icon", ml: "ഐക്കൺ / ചിഹ്നം" },
+                    { en: "Click", ml: "ക്ലിക്ക് ചെയ്യുക" },
+                    { en: "Scroll", ml: "സ്ക്രോൾ ചെയ്യുക" },
+                    { en: "Copy", ml: "പകർത്തുക" },
+                    { en: "Paste", ml: "ഒട്ടിക്കുക" },
+                    { en: "Delete", ml: "മായ്ക്കുക" },
+                    { en: "Save", ml: "സംരക്ഷിക്കുക / സേവ് ചെയ്യുക" },
+                    { en: "Share", ml: "പങ്കിടുക" },
+                    { en: "Sync", ml: "സമന്വയിപ്പിക്കുക" },
+                    { en: "Stream", ml: "തത്സമയ പ്രക്ഷേപണം" },
+                    { en: "Video", ml: "വീഡിയോ / ചലച്ചിത്രം" },
+                    { en: "Audio", ml: "ഓഡിയോ / ശബ്ദം" },
+                    { en: "Image", ml: "ചിത്രം" },
+                    { en: "Pixel", ml: "പിക്സൽ" },
+                    { en: "Resolution", ml: "വ്യക്തത / റെസല്യൂഷൻ" },
+                    { en: "Digital", ml: "ഡിജിറ്റൽ" },
+                    { en: "Device", ml: "ഉപകരണം" },
+                    { en: "Gadget", ml: "ഇലക്ട്രോണിക് ഉപകരണം" },
+                    { en: "Robot", ml: "റോബോട്ട് / യന്ത്രമനുഷ്യൻ" },
+                    { en: "Automation", ml: "സ്വയംചാലനം" },
+                    { en: "Artificial Intelligence", ml: "നിർമ്മിത ബുദ്ധി" },
+                    { en: "Machine Learning", ml: "യന്ത്രപഠനം" },
+                    { en: "System", ml: "സംവിധാനം" },
+                    { en: "Error", ml: "പിശക്" },
+                    { en: "Reboot", ml: "വീണ്ടും തുടങ്ങുക" },
+                    { en: "Desktop", ml: "ഡെസ്ക്ടോപ്പ്" },
+                    { en: "Motherboard", ml: "മദർബോർഡ്" },
+                    { en: "Graphics Card", ml: "ഗ്രാഫിക്സ് കാർഡ്" },
+                    { en: "Hard Drive", ml: "ഹാർഡ് ഡ്രൈവ്" },
+                    { en: "Solid State Drive", ml: "എസ്.എസ്.ഡി ഡ്രൈവ്" },
+                    { en: "Flash Drive", ml: "പെൻ ഡ്രൈവ്" },
+                    { en: "Memory Card", ml: "മെമ്മറി കാർഡ്" },
+                    { en: "Touchscreen", ml: "ടച്ച് സ്ക്രീൻ" },
+                    { en: "Touchpad", ml: "ടച്ച്പാഡ്" },
+                    { en: "Webcam", ml: "വെബ് ക്യാമറ" },
+                    { en: "Projector", ml: "പ്രൊജക്ടർ" },
+                    { en: "Modem", ml: "മോഡം" },
+                    { en: "Ethernet", ml: "ഈതർനെറ്റ് കേബിൾ" },
+                    { en: "Fiber Optic", ml: "ഫൈബർ ഒപ്റ്റിക്" },
+                    { en: "Hotspot", ml: "ഹോട്ട്സ്പോട്ട്" },
+                    { en: "USB Port", ml: "യു.എസ്.ബി പോർട്ട്" },
+                    { en: "Adapter", ml: "അഡാപ്റ്റർ" },
+                    { en: "Power Supply", ml: "വൈദ്യുതി വിതരണം" },
+                    { en: "Circuit", ml: "വൈദ്യുത പരിപഥം" },
+                    { en: "Microchip", ml: "സൂക്ഷ്മ ചിപ്പ്" },
+                    { en: "Transistor", ml: "ട്രാൻസിസ്റ്റർ" },
+                    { en: "Battery Life", ml: "ബാറ്ററി ആയുസ്സ്" },
+                    { en: "Operating System", ml: "ഓപ്പറേറ്റിംഗ് സിസ്റ്റം" },
+                    { en: "Firmware", ml: "ഫേംവെയർ" },
+                    { en: "Driver", ml: "ഡ്രൈവർ സോഫ്റ്റ്‌വെയർ" },
+                    { en: "Plugin", ml: "പ്ലഗിൻ / അനുബന്ധം" },
+                    { en: "Extension", ml: "എക്സ്റ്റൻഷൻ" },
+                    { en: "Patch", ml: "തിരുത്തൽ അപ്ഡേറ്റ്" },
+                    { en: "Version", ml: "പതിപ്പ്" },
+                    { en: "Open Source", ml: "തുറന്ന സ്രോതസ്സ്" },
+                    { en: "Cloud Storage", ml: "ക്ലൗഡ് സംഭരണം" },
+                    { en: "Virtual Machine", ml: "വെർച്വൽ മെഷീൻ" },
+                    { en: "Container", ml: "കണ്ടെയ്നർ" },
+                    { en: "API", ml: "ആപ്ലിക്കേഷൻ ഇന്റർഫേസ്" },
+                    { en: "Frontend", ml: "മുൻവശ സംവിധാനം" },
+                    { en: "Backend", ml: "പിൻവശ സംവിധാനം" },
+                    { en: "Full Stack", ml: "സമ്പൂർണ്ണ ഡെവലപ്മെന്റ്" },
+                    { en: "Framework", ml: "ചട്ടക്കൂട് / ഫ്രെയിംവർക്ക്" },
+                    { en: "Library", ml: "കോഡ് ശേഖരം / ലൈബ്രറി" },
+                    { en: "Compiler", ml: "കംപൈലർ" },
+                    { en: "Interpreter", ml: "ഇന്റർപ്രെട്ടർ" },
+                    { en: "Syntax", ml: "വാക്യഘടനാ നിയമം" },
+                    { en: "Variable", ml: "വേരിയബിൾ / ചരം" },
+                    { en: "Function", ml: "ഫംഗ്ഷൻ / പ്രവർത്തനം" },
+                    { en: "Loop", ml: "ആവർത്തന ചക്രം" },
+                    { en: "Array", ml: "അറേ / ശ്രേണി" },
+                    { en: "Object", ml: "വസ്തു / ഒബ്ജക്റ്റ്" },
+                    { en: "String", ml: "അക്ഷരശ്രേണി" },
+                    { en: "Boolean", ml: "സത്യാസത്യ മൂല്യം" },
+                    { en: "Repository", ml: "കോഡ് കലവറ" },
+                    { en: "Commit", ml: "മാറ്റം രേഖപ്പെടുത്തുക" },
+                    { en: "Branch", ml: "ശാഖ" },
+                    { en: "Merge", ml: "ലയിപ്പിക്കുക" },
+                    { en: "Deployment", ml: "വിന്യാസം / ലൈവ് ആക്കൽ" },
+                    { en: "Testing", ml: "പരിശോധന" },
+                    { en: "Crash", ml: "തകരാറിലാകൽ" },
+                    { en: "Freeze", ml: "നിശ്ചലമാകൽ" },
+                    { en: "Latency", ml: "പ്രതികരണ താമസം" },
+                    { en: "Uptime", ml: "പ്രവർത്തന സമയം" },
+                    { en: "Downtime", ml: "പ്രവർത്തനരഹിത സമയം" },
+                    { en: "Scalability", ml: "വിപുലീകരണ ശേഷി" },
+                    { en: "IP Address", ml: "ഐ.പി വിലാസം" },
+                    { en: "DNS", ml: "ഡൊമെയ്ൻ നെയിം സിസ്റ്റം" },
+                    { en: "VPN", ml: "വെർച്വൽ പ്രൈവറ്റ് നെറ്റ്‌വർക്ക്" },
+                    { en: "Proxy", ml: "പ്രോക്സി" },
+                    { en: "Protocol", ml: "ആശയവിനിമയ നിയമം" },
+                    { en: "Gateway", ml: "കവാടം / ഗേറ്റ്‌വേ" },
+                    { en: "Switch", ml: "നെറ്റ്‌വർക്ക് സ്വിച്ച്" },
+                    { en: "Wi-Fi", ml: "വൈ-ഫൈ" },
+                    { en: "Broadband", ml: "ബ്രോഡ്ബാൻഡ്" },
+                    { en: "Download Speed", ml: "ഡൗൺലോഡ് വേഗത" },
+                    { en: "Ping", ml: "പിങ് / പ്രതികരണ സമയം" },
+                    { en: "Offline", ml: "ഓഫ്‌ലൈൻ" },
+                    { en: "Online", ml: "ഓൺലൈൻ" },
+                    { en: "URL", ml: "വെബ് വിലാസം" },
+                    { en: "Bookmark", ml: "ബുക്ക്മാർക്ക് / അടയാളം" },
+                    { en: "Cache", ml: "താൽക്കാലിക ശേഖരം" },
+                    { en: "Cookie", ml: "വെബ് കുക്കി" },
+                    { en: "Pop-up", ml: "പോപ്പ്-അപ്പ് സന്ദേശം" },
+                    { en: "Adware", ml: "പരസ്യ സോഫ്റ്റ്‌വെയർ" },
+                    { en: "Ransomware", ml: "മോചനദ്രവ്യ വൈറസ്" },
+                    { en: "Spyware", ml: "ചാര സോഫ്റ്റ്‌വെയർ" },
+                    { en: "Hacker", ml: "ഹാക്കർ" },
+                    { en: "Cybersecurity", ml: "സൈബർ സുരക്ഷ" },
+                    { en: "Biometric", ml: "ബയോമെട്രിക് തിരിച്ചറിയൽ" },
+                    { en: "Fingerprint", ml: "വിരലടയാളം" },
+                    { en: "Face Recognition", ml: "മുഖം തിരിച്ചറിയൽ" },
+                    { en: "Two-Factor", ml: "ഇരട്ട സുരക്ഷാ പരിശോധന" },
+                    { en: "Captcha", ml: "കാപ്ച" },
+                    { en: "Backup Drive", ml: "ബാക്കപ്പ് ഡ്രൈവ്" },
+                    { en: "Screenshot", ml: "സ്ക്രീൻഷോട്ട്" },
+                    { en: "Wallpaper", ml: "വാൾപേപ്പർ" },
+                    { en: "Dark Mode", ml: "ഇരുണ്ട മോഡ്" },
+                    { en: "Brightness", ml: "തെളിച്ചം" },
+                    { en: "Volume", ml: "ശബ്ദ അളവ്" },
+                    { en: "Mute", ml: "നിശ്ശബ്ദമാക്കുക" },
+                    { en: "Zoom", ml: "വലുതാക്കുക / സൂം" },
+                    { en: "Crop", ml: "മുറിച്ചെടുക്കുക" },
+                    { en: "Filter", ml: "ഫിൽട്ടർ / അരിക്കൽ" },
+                    { en: "Compress", ml: "ചുരുക്കുക" },
+                    { en: "Extract", ml: "വേർതിരിച്ചെടുക്കുക" },
+                    { en: "Format", ml: "ഫോർമാറ്റ് ചെയ്യുക" },
+                    { en: "Shutdown", ml: "ഓഫ് ചെയ്യുക" },
+                    { en: "Sleep Mode", ml: "സ്ലീപ്പ് മോഡ്" },
+                    { en: "Airplane Mode", ml: "എയർപ്ലെയിൻ മോഡ്" },
+                    { en: "GPS", ml: "സ്ഥാനനിർണ്ണയ സംവിധാനം" },
+                    { en: "QR Code", ml: "ക്യു.ആർ കോഡ്" },
+                    { en: "Barcode", ml: "ബാർകോഡ്" },
+                    { en: "Virtual Reality", ml: "വെർച്വൽ റിയാലിറ്റി" },
+                    { en: "Augmented Reality", ml: "ഓഗ്മെന്റഡ് റിയാലിറ്റി" },
+                    { en: "Blockchain", ml: "ബ്ലോക്ക്ചെയിൻ" },
+                    { en: "Cryptocurrency", ml: "ക്രിപ്റ്റോകറൻസി" },
+                    { en: "Chatbot", ml: "ചാറ്റ്ബോട്ട്" },
+                    { en: "Voice Assistant", ml: "ശബ്ദ സഹായി" },
+                    { en: "Smartwatch", ml: "സ്മാർട്ട് വാച്ച്" },
+                    { en: "Drone", ml: "ഡ്രോൺ / ആളില്ലാ വിമാനം" },
+                    { en: "3D Printer", ml: "ത്രിമാന പ്രിന്റർ" },
+                    { en: "Solar Panel", ml: "സൗരോർജ്ജ പാനൽ" },
+                    { en: "Analytics", ml: "വിവര വിശകലനം" },
+                    { en: "Dashboard", ml: "ഡാഷ്ബോർഡ് / നിയന്ത്രണപലക" },
+                    { en: "Widget", ml: "വിജറ്റ് / ചെറു ഉപകരണം" },
+                    { en: "Bandwidth Limit", ml: "ഡാറ്റാ പരിധി" }
+                ]
+            },
+            {
+                id: "medical",
+                title: "Medical",
+                subtitle: "Health-related vocabulary",
+                words: [
+                    { en: "Health", ml: "ആരോഗ്യം" },
+                    { en: "Doctor", ml: "ഡോക്ടർ / ഭിഷഗ്വരൻ" },
+                    { en: "Nurse", ml: "നഴ്സ് / പരിചാരിക" },
+                    { en: "Patient", ml: "രോഗി" },
+                    { en: "Hospital", ml: "ആശുപത്രി" },
+                    { en: "Clinic", ml: "ക്ലിനിക് / ചികിത്സാലയം" },
+                    { en: "Pharmacy", ml: "മരുന്നുകട / ഫാർമസി" },
+                    { en: "Ambulance", ml: "ആംബുലൻസ്" },
+                    { en: "Emergency", ml: "അടിയന്തരാവസ്ഥ" },
+                    { en: "Ward", ml: "വാർഡ്" },
+                    { en: "Surgery", ml: "ശസ്ത്രക്രിയ" },
+                    { en: "Operation", ml: "ഓപ്പറേഷൻ / ശസ്ത്രക്രിയ" },
+                    { en: "Treatment", ml: "ചികിത്സ" },
+                    { en: "Diagnosis", ml: "രോഗനിർണ്ണയം" },
+                    { en: "Symptom", ml: "രോഗലക്ഷണം" },
+                    { en: "Disease", ml: "രോഗം" },
+                    { en: "Infection", ml: "അണുബാധ" },
+                    { en: "Bacteria", ml: "ബാക്ടീരിയ / അണു" },
+                    { en: "Virus", ml: "വൈറസ്" },
+                    { en: "Immunity", ml: "രോഗപ്രതിരോധ ശേഷി" },
+                    { en: "Vaccine", ml: "വാക്സിൻ / പ്രതിരോധ മരുന്ന്" },
+                    { en: "Medicine", ml: "മരുന്ന്" },
+                    { en: "Tablet", ml: "ഗുളിക" },
+                    { en: "Capsule", ml: "കാപ്സ്യൂൾ" },
+                    { en: "Syrup", ml: "സിറപ്പ് / ദ്രാവകമരുന്ന്" },
+                    { en: "Injection", ml: "കുത്തിവയ്പ്പ്" },
+                    { en: "Ointment", ml: "ലേപനം / ക്രീം" },
+                    { en: "Prescription", ml: "മരുന്നു കുറിപ്പടി" },
+                    { en: "Dose", ml: "മരുന്നിന്റെ അളവ്" },
+                    { en: "Bandage", ml: "കെട്ട് / ബാൻഡേജ്" },
+                    { en: "First Aid", ml: "പ്രഥമശുശ്രൂഷ" },
+                    { en: "Fever", ml: "പനി" },
+                    { en: "Cold", ml: "ജലദോഷം" },
+                    { en: "Cough", ml: "ചുമ" },
+                    { en: "Headache", ml: "തലവേദന" },
+                    { en: "Stomachache", ml: "വയറുവേദന" },
+                    { en: "Toothache", ml: "പല്ലുവേദന" },
+                    { en: "Backache", ml: "നടുവേദന" },
+                    { en: "Pain", ml: "വേദന" },
+                    { en: "Swelling", ml: "നീര് / വീക്കം" },
+                    { en: "Wound", ml: "മുറിവ്" },
+                    { en: "Injury", ml: "പരിക്ക്" },
+                    { en: "Burn", ml: "പൊള്ളൽ" },
+                    { en: "Fracture", ml: "എല്ലുപൊട്ടൽ" },
+                    { en: "Sprain", ml: "ഉളുക്ക്" },
+                    { en: "Allergy", ml: "അലർജി" },
+                    { en: "Asthma", ml: "ആസ്ത്മ / ശ്വാസംമുട്ട്" },
+                    { en: "Diabetes", ml: "പ്രമേഹം" },
+                    { en: "Blood Pressure", ml: "രക്തസമ്മർദ്ദം" },
+                    { en: "Heart", ml: "ഹൃദയം" },
+                    { en: "Lung", ml: "ശ്വാസകോശം" },
+                    { en: "Brain", ml: "മസ്തിഷ്കം / തലച്ചോറ്" },
+                    { en: "Kidney", ml: "വൃക്ക" },
+                    { en: "Liver", ml: "കരൾ" },
+                    { en: "Stomach", ml: "ആമാശയം / വയറ്" },
+                    { en: "Eye", ml: "കണ്ണ്" },
+                    { en: "Ear", ml: "ചെവി" },
+                    { en: "Nose", ml: "മൂക്ക്" },
+                    { en: "Throat", ml: "തൊണ്ട" },
+                    { en: "Skin", ml: "ചർമ്മം / തൊലി" },
+                    { en: "Bone", ml: "എല്ല്" },
+                    { en: "Muscle", ml: "പേശി" },
+                    { en: "Nerve", ml: "നാഡി" },
+                    { en: "Blood", ml: "രക്തം" },
+                    { en: "Pulse", ml: "നാഡിമിടിപ്പ്" },
+                    { en: "Temperature", ml: "ശരീര താപനില" },
+                    { en: "Oxygen", ml: "ഓക്സിജൻ / പ്രാണവായു" },
+                    { en: "Dizziness", ml: "തലകറക്കം" },
+                    { en: "Nausea", ml: "ഓക്കാനം" },
+                    { en: "Fatigue", ml: "അമിത ക്ഷീണം" },
+                    { en: "Weakness", ml: "ബലഹീനത" },
+                    { en: "Insomnia", ml: "ഉറക്കമില്ലായ്മ" },
+                    { en: "Stress", ml: "മാനസിക സമ്മർദ്ദം" },
+                    { en: "Anxiety", ml: "ഉത്കണ്ഠ" },
+                    { en: "Depression", ml: "വിഷാദം" },
+                    { en: "Therapy", ml: "തെറാപ്പി / ചികിത്സാരീതി" },
+                    { en: "Physiotherapy", ml: "ഫിസിയോതെറാപ്പി" },
+                    { en: "Checkup", ml: "ആരോഗ്യ പരിശോധന" },
+                    { en: "Blood Test", ml: "രക്തപരിശോധന" },
+                    { en: "Scan", ml: "സ്കാൻ" },
+                    { en: "X-ray", ml: "എക്സ്-റേ" },
+                    { en: "Biopsy", ml: "ബയോപ്സി" },
+                    { en: "Thermometer", ml: "തെർമോമീറ്റർ / താപമാപിനി" },
+                    { en: "Stethoscope", ml: "സ്റ്റെതസ്കോപ്പ്" },
+                    { en: "Wheelchair", ml: "വീൽചെയർ" },
+                    { en: "Stretcher", ml: "സ്ട്രെച്ചർ" },
+                    { en: "Gloves", ml: "കൈയുറകൾ" },
+                    { en: "Mask", ml: "മാസ്ക് / മുഖാവരണം" },
+                    { en: "Hygiene", ml: "ശുചിത്വം" },
+                    { en: "Sanitizer", ml: "അണുനാശിനി / സാനിറ്റൈസർ" },
+                    { en: "Nutrition", ml: "പോഷകാഹാരം" },
+                    { en: "Vitamin", ml: "വിറ്റാമിൻ / ജീവകം" },
+                    { en: "Protein", ml: "പ്രോട്ടീൻ / മാംസ്യം" },
+                    { en: "Calcium", ml: "കാൽസ്യം" },
+                    { en: "Diet", ml: "ആഹാരക്രമം" },
+                    { en: "Exercise", ml: "വ്യായാമം" },
+                    { en: "Fitness", ml: "കായികക്ഷമത" },
+                    { en: "Hydration", ml: "ജലാംശം നിലനിർത്തൽ" },
+                    { en: "Recovery", ml: "സുഖം പ്രാപിക്കൽ" },
+                    { en: "Cure", ml: "ശമനം / രോഗമുക്തി" },
+                    { en: "Prevention", ml: "പ്രതിരോധം" },
+                    { en: "Appointment", ml: "സന്ദർശന സമയം" },
+                    { en: "Admission", ml: "ആശുപത്രിയിൽ പ്രവേശിപ്പിക്കൽ" },
+                    { en: "Discharge", ml: "ഡിസ്ചാർജ് / വിടുതൽ" },
+                    { en: "Consultation", ml: "വൈദ്യപരിശോധന / ഉപദേശം" },
+                    { en: "Surgeon", ml: "ശസ്ത്രക്രിയാ വിദഗ്ധൻ" },
+                    { en: "Dentist", ml: "ദന്തഡോക്ടർ" },
+                    { en: "Cardiologist", ml: "ഹൃദ്രോഗ വിദഗ്ധൻ" },
+                    { en: "Dermatologist", ml: "ചർമ്മരോഗ വിദഗ്ധൻ" },
+                    { en: "Neurologist", ml: "നാഡീരോഗ വിദഗ്ധൻ" },
+                    { en: "Pediatrician", ml: "ശിശുരോഗ വിദഗ്ധൻ" },
+                    { en: "Ophthalmologist", ml: "നേത്രരോഗ വിദഗ്ധൻ" },
+                    { en: "Orthopedist", ml: "അസ്ഥിരോഗ വിദഗ്ധൻ" },
+                    { en: "Psychiatrist", ml: "മനോരോഗ വിദഗ്ധൻ" },
+                    { en: "Radiologist", ml: "റേഡിയോളജിസ്റ്റ്" },
+                    { en: "Anesthetist", ml: "അനസ്തേഷ്യ വിദഗ്ധൻ" },
+                    { en: "Pharmacist", ml: "മരുന്നു വിദഗ്ധൻ" },
+                    { en: "Midwife", ml: "പ്രസവ ശുശ്രൂഷക" },
+                    { en: "Paramedic", ml: "അടിയന്തര ശുശ്രൂഷകൻ" },
+                    { en: "Technician", ml: "സാങ്കേതിക സഹായി" },
+                    { en: "Intensive Care", ml: "തീവ്രപരിചരണ വിഭാഗം" },
+                    { en: "Operating Theater", ml: "ശസ്ത്രക്രിയാ മുറി" },
+                    { en: "Maternity Ward", ml: "പ്രസവ വാർഡ്" },
+                    { en: "Outpatient", ml: "ഔട്ട്പേഷ്യന്റ് വിഭാഗം" },
+                    { en: "Inpatient", ml: "കിടത്തിച്ചികിത്സാ രോഗി" },
+                    { en: "Blood Bank", ml: "രക്തബാങ്ക്" },
+                    { en: "Check-in Desk", ml: "രോഗി രജിസ്ട്രേഷൻ" },
+                    { en: "Anesthesia", ml: "ബോധംകെടുത്തൽ" },
+                    { en: "Antibiotic", ml: "ആന്റിബയോട്ടിക്" },
+                    { en: "Painkiller", ml: "വേദനസംഹാരി" },
+                    { en: "Antiseptic", ml: "അണുനാശക മരുന്ന്" },
+                    { en: "Antacid", ml: "അസിഡിറ്റി മരുന്ന്" },
+                    { en: "Inhaler", ml: "ഇൻഹേലർ" },
+                    { en: "Eye Drops", ml: "കണ്ണുമരുന്ന് തുള്ളികൾ" },
+                    { en: "Ear Drops", ml: "ചെവിമരുന്ന് തുള്ളികൾ" },
+                    { en: "Nasal Spray", ml: "മൂക്ക് സ്പ്രേ" },
+                    { en: "Saline", ml: "ഉപ്പുവെള്ള ലായനി / സലൈൻ" },
+                    { en: "Drip", ml: "ഡ്രിപ്പ് / കുത്തിവയ്പ്പ് ലായനി" },
+                    { en: "Syringe", ml: "സിറിഞ്ച്" },
+                    { en: "Needle", ml: "സൂചി" },
+                    { en: "Cotton", ml: "പഞ്ഞി" },
+                    { en: "Gauze", ml: "മുറിവുകെട്ട് തുണി" },
+                    { en: "Plaster", ml: "പ്ലാസ്റ്റർ" },
+                    { en: "Crutches", ml: "ഊന്നുവടി" },
+                    { en: "Brace", ml: "പിന്തുണ പട്ട" },
+                    { en: "Oxygen Mask", ml: "ഓക്സിജൻ മാസ്ക്" },
+                    { en: "Ventilator", ml: "വെന്റിലേറ്റർ / കൃത്രിമശ്വാസോച്ഛ്വാസം" },
+                    { en: "Defibrillator", ml: "ഹൃദയ പുനരുജ്ജീവന യന്ത്രം" },
+                    { en: "ECG", ml: "ഹൃദയമിടിപ്പ് പരിശോധന" },
+                    { en: "MRI", ml: "എം.ആർ.ഐ സ്കാൻ" },
+                    { en: "Ultrasound", ml: "അൾട്രാസൗണ്ട് സ്കാൻ" },
+                    { en: "Endoscopy", ml: "ഉൾപരിശോധന" },
+                    { en: "Urine Test", ml: "മൂത്രപരിശോധന" },
+                    { en: "Glucose Test", ml: "പഞ്ചസാര പരിശോധന" },
+                    { en: "Cholesterol", ml: "കൊളസ്ട്രോൾ" },
+                    { en: "Hemoglobin", ml: "ഹീമോഗ്ലോബിൻ" },
+                    { en: "Thyroid", ml: "തൈറോയിഡ്" },
+                    { en: "Migraine", ml: "ചെന്നിക്കുത്ത് / മൈഗ്രെയ്ൻ" },
+                    { en: "Sinus", ml: "സൈനസ് പ്രശ്നം" },
+                    { en: "Flu", ml: "വൈറൽ പനി" },
+                    { en: "Malaria", ml: "മലമ്പനി" },
+                    { en: "Dengue", ml: "ഡെങ്കിപ്പനി" },
+                    { en: "Typhoid", ml: "ടൈഫോയ്ഡ്" },
+                    { en: "Jaundice", ml: "മഞ്ഞപ്പിത്തം" },
+                    { en: "Tuberculosis", ml: "ക്ഷയരോഗം" },
+                    { en: "Pneumonia", ml: "ന്യുമോണിയ" },
+                    { en: "Arthritis", ml: "സന്ധിവാതം" },
+                    { en: "Anemia", ml: "വിളർച്ച / രക്തക്കുറവ്" },
+                    { en: "Stroke", ml: "പക്ഷാഘാതം" },
+                    { en: "Heart Attack", ml: "ഹൃദയാഘാതം" },
+                    { en: "Ulcer", ml: "അൾസർ / വ്രണം" },
+                    { en: "Kidney Stone", ml: "വൃക്കയിലെ കല്ല്" },
+                    { en: "Appendicitis", ml: "അപ്പെൻഡിസൈറ്റിസ്" },
+                    { en: "Cataract", ml: "തിമിരം" },
+                    { en: "Vertigo", ml: "ചുറ്റിക്കറക്കം" },
+                    { en: "Dehydration", ml: "നിർജ്ജലീകരണം" },
+                    { en: "Malnutrition", ml: "പോഷകാഹാരക്കുറവ്" },
+                    { en: "Obesity", ml: "അമിതവണ്ണം" },
+                    { en: "Tumor", ml: "മുഴ / ട്യൂമർ" },
+                    { en: "Cancer", ml: "അർബുദം / കാൻസർ" },
+                    { en: "Rash", ml: "തടിപ്പ് / ചൊറിച്ചിൽ" },
+                    { en: "Itching", ml: "ചൊറിച്ചിൽ" },
+                    { en: "Bruise", ml: "ചതവ്" },
+                    { en: "Blister", ml: "കുമിള" },
+                    { en: "Scar", ml: "മുറിപ്പാട്" },
+                    { en: "Stitches", ml: "തുന്നൽ" },
+                    { en: "Bleeding", ml: "രക്തസ്രാവം" },
+                    { en: "Choking", ml: "തൊണ്ടയിൽ കുടുങ്ങൽ" },
+                    { en: "Fainting", ml: "മോഹാലസ്യം" },
+                    { en: "Seizure", ml: "അപസ്മാരം" },
+                    { en: "Breathing", ml: "ശ്വാസോച്ഛ്വാസം" },
+                    { en: "Heartbeat", ml: "ഹൃദയമിടിപ്പ്" },
+                    { en: "Digestion", ml: "ദഹനം" },
+                    { en: "Appetite", ml: "വിശപ്പ്" },
+                    { en: "Metabolism", ml: "ഉപാപചയം" },
+                    { en: "Circulation", ml: "രക്തചംക്രമണം" },
+                    { en: "Spine", ml: "നട്ടെല്ല്" },
+                    { en: "Rib", ml: "വാരിയെല്ല്" },
+                    { en: "Skull", ml: "തലയോട്ടി" },
+                    { en: "Joint", ml: "സന്ധി" },
+                    { en: "Knee", ml: "കാൽമുട്ട്" },
+                    { en: "Elbow", ml: "കൈമുട്ട്" },
+                    { en: "Shoulder", ml: "തോൾ" },
+                    { en: "Wrist", ml: "മണിബന്ധം" },
+                    { en: "Ankle", ml: "കണങ്കാൽ" },
+                    { en: "Heel", ml: "ഉപ്പൂറ്റി" },
+                    { en: "Chest", ml: "നെഞ്ച്" },
+                    { en: "Abdomen", ml: "ഉദരം" },
+                    { en: "Neck", ml: "കഴുത്ത്" },
+                    { en: "Jaw", ml: "താടിയെല്ല്" },
+                    { en: "Tongue", ml: "നാവ്" },
+                    { en: "Tooth", ml: "പല്ല്" },
+                    { en: "Gum", ml: "മോണ" },
+                    { en: "Blood Group", ml: "രക്തഗ്രൂപ്പ്" },
+                    { en: "Organ Donor", ml: "അവയവദാതാവ്" },
+                    { en: "Transplant", ml: "അവയവമാറ്റം" },
+                    { en: "Rehabilitation", ml: "പുനരധിവാസം / വീണ്ടെടുക്കൽ" },
+                    { en: "Quarantine", ml: "ഏകാന്തവാസം / ക്വാറന്റൈൻ" },
+                    { en: "Epidemic", ml: "പകർച്ചവ്യാധി" },
+                    { en: "Pandemic", ml: "മഹാമാരി" },
+                    { en: "First Trimester", ml: "ഗർഭകാല ആദ്യ ഘട്ടം" },
+                    { en: "Pregnancy", ml: "ഗർഭധാരണം" },
+                    { en: "Delivery", ml: "പ്രസവം" },
+                    { en: "Checkup Card", ml: "ചികിത്സാ രേഖ കാർഡ്" },
+                    { en: "Medical Leave", ml: "വൈദ്യാവധി" },
+                    { en: "Side Effect", ml: "പാർശ്വഫലം" },
+                    { en: "Overdose", ml: "അമിത മരുന്നളവ്" },
+                    { en: "Well-being", ml: "സൗഖ്യം / ക്ഷേമം" }
+                ]
+            },
+            {
+                id: "travel",
+                title: "Travel",
+                subtitle: "Travel and tourism words",
+                words: [
+                    { en: "Journey", ml: "യാത്ര" },
+                    { en: "Trip", ml: "ചെറുയാത്ര / ട്രിപ്പ്" },
+                    { en: "Tour", ml: "വിനോദയാത്ര" },
+                    { en: "Traveler", ml: "യാത്രികൻ" },
+                    { en: "Tourist", ml: "വിനോദസഞ്ചാരി" },
+                    { en: "Passenger", ml: "യാത്രക്കാരൻ" },
+                    { en: "Guide", ml: "വഴികാട്ടി" },
+                    { en: "Destination", ml: "ലക്ഷ്യസ്ഥാനം" },
+                    { en: "Departure", ml: "പുറപ്പാട്" },
+                    { en: "Arrival", ml: "വരവ് / എത്തൽ" },
+                    { en: "Ticket", ml: "ടിക്കറ്റ്" },
+                    { en: "Booking", ml: "ബുക്കിംഗ് / മുൻകൂർ ബുക്കിംഗ്" },
+                    { en: "Reservation", ml: "സംവരണം" },
+                    { en: "Passport", ml: "പാസ്‌പോർട്ട്" },
+                    { en: "Visa", ml: "വിസ" },
+                    { en: "Customs", ml: "കസ്റ്റംസ് പരിശോധന" },
+                    { en: "Immigration", ml: "കുടിയേറ്റ പരിശോധന" },
+                    { en: "Boarding Pass", ml: "ബോർഡിംഗ് പാസ്" },
+                    { en: "Airport", ml: "വിമാനത്താവളം" },
+                    { en: "Airplane", ml: "വിമാനം" },
+                    { en: "Flight", ml: "വിമാനയാത്ര" },
+                    { en: "Runway", ml: "റൺവേ" },
+                    { en: "Pilot", ml: "വൈമാനികൻ / പൈലറ്റ്" },
+                    { en: "Train", ml: "തീവണ്ടി" },
+                    { en: "Station", ml: "റെയിൽവേ സ്റ്റേഷൻ / നിലയം" },
+                    { en: "Platform", ml: "പ്ലാറ്റ്‌ഫോം" },
+                    { en: "Bus", ml: "ബസ്" },
+                    { en: "Bus Stop", ml: "ബസ് സ്റ്റോപ്പ്" },
+                    { en: "Taxi", ml: "ടാക്സി" },
+                    { en: "Car", ml: "കാർ" },
+                    { en: "Driver", ml: "ഡ്രൈവർ / ഓടിക്കുന്നയാൾ" },
+                    { en: "Bicycle", ml: "സൈക്കിൾ" },
+                    { en: "Ship", ml: "കപ്പൽ" },
+                    { en: "Boat", ml: "വള്ളം / ബോട്ട്" },
+                    { en: "Harbor", ml: "തുറമുഖം" },
+                    { en: "Ferry", ml: "ഫെറി / കടത്ത്" },
+                    { en: "Luggage", ml: "ലഗേജ് / യാത്രാസാമഗ്രികൾ" },
+                    { en: "Suitcase", ml: "സ്യൂട്ട്കേസ് / പെട്ടി" },
+                    { en: "Backpack", ml: "മുതുക് ബാഗ്" },
+                    { en: "Hotel", ml: "ഹോട്ടൽ / താമസസ്ഥലം" },
+                    { en: "Resort", ml: "റിസോർട്ട് / ഉല്ലാസകേന്ദ്രം" },
+                    { en: "Check-in", ml: "ചെക്ക്-ഇൻ / പ്രവേശനം" },
+                    { en: "Check-out", ml: "ചെക്ക്-ഔട്ട് / വിടപറയൽ" },
+                    { en: "Lobby", ml: "സ്വീകരണമുറി / ലോബി" },
+                    { en: "Reception", ml: "റിസപ്ഷൻ / സ്വീകരണകേന്ദ്രം" },
+                    { en: "Room Key", ml: "മുറി താക്കോൽ" },
+                    { en: "Map", ml: "ഭൂപടം" },
+                    { en: "Compass", ml: "വടക്കുനോക്കിയന്ത്രം" },
+                    { en: "Route", ml: "വഴി / പാത" },
+                    { en: "Direction", ml: "ദിശ" },
+                    { en: "North", ml: "വടക്ക്" },
+                    { en: "South", ml: "തെക്ക്" },
+                    { en: "East", ml: "കിഴക്ക്" },
+                    { en: "West", ml: "പടിഞ്ഞാറ്" },
+                    { en: "Road", ml: "റോഡ് / നിരത്ത്" },
+                    { en: "Highway", ml: "ദേശീയപാത" },
+                    { en: "Street", ml: "തെരുവ്" },
+                    { en: "Bridge", ml: "പാലം" },
+                    { en: "Tunnel", ml: "തുരങ്കം" },
+                    { en: "Junction", ml: "കവല / ജംഗ്ഷൻ" },
+                    { en: "Traffic", ml: "ഗതാഗതം" },
+                    { en: "Delay", ml: "താമസം / വൈകൽ" },
+                    { en: "Cancelled", ml: "റദ്ദാക്കിയത്" },
+                    { en: "Distance", ml: "ദൂരം" },
+                    { en: "Speed", ml: "വേഗത" },
+                    { en: "Fuel", ml: "ഇന്ധനം" },
+                    { en: "Petrol", ml: "പെട്രോൾ" },
+                    { en: "Parking", ml: "പാർക്കിംഗ്" },
+                    { en: "City", ml: "നഗരം" },
+                    { en: "Village", ml: "ഗ്രാമം" },
+                    { en: "Country", ml: "രാജ്യം" },
+                    { en: "Border", ml: "അതിർത്തി" },
+                    { en: "Island", ml: "ദ്വീപ്" },
+                    { en: "Beach", ml: "കടൽത്തീരം" },
+                    { en: "Sea", ml: "കടൽ" },
+                    { en: "Ocean", ml: "സമുദ്രം" },
+                    { en: "River", ml: "നദി" },
+                    { en: "Lake", ml: "തടാകം" },
+                    { en: "Waterfall", ml: "വെള്ളച്ചാട്ടം" },
+                    { en: "Mountain", ml: "പർവ്വതം / മല" },
+                    { en: "Hill", ml: "കുന്ന്" },
+                    { en: "Forest", ml: "കാട് / വനം" },
+                    { en: "Desert", ml: "മരുഭൂമി" },
+                    { en: "Weather", ml: "കാലാവസ്ഥ" },
+                    { en: "Climate", ml: "ഭൂപ്രദേശ കാലാവസ്ഥ" },
+                    { en: "Sunrise", ml: "സൂര്യോദയം" },
+                    { en: "Sunset", ml: "സൂര്യാസ്തമയം" },
+                    { en: "Sightseeing", ml: "കാഴ്ചകൾ കാണൽ" },
+                    { en: "Monument", ml: "സ്മാരകം" },
+                    { en: "Museum", ml: "മ്യൂസിയം / കാഴ്ചബംഗ്ലാവ്" },
+                    { en: "Temple", ml: "ക്ഷേത്രം" },
+                    { en: "Church", ml: "പള്ളി (ക്രിസ്ത്യൻ)" },
+                    { en: "Mosque", ml: "മസ്ജിദ് / മുസ്ലിം പള്ളി" },
+                    { en: "Park", ml: "ഉദ്യാനം / പാർക്ക്" },
+                    { en: "Garden", ml: "തോട്ടം" },
+                    { en: "Souvenir", ml: "സ്മാരക വസ്തു" },
+                    { en: "Currency Exchange", ml: "നാണയ വിനിമയം" },
+                    { en: "Schedule", ml: "സമയക്രമം" },
+                    { en: "Seat", ml: "ഇരിപ്പിടം" },
+                    { en: "Window Seat", ml: "ജനൽ സീറ്റ്" },
+                    { en: "Round Trip", ml: "പോയിവരവ് യാത്ര" },
+                    { en: "One Way", ml: "ഒറ്റവഴി യാത്ര" },
+                    { en: "Camp", ml: "ക്യാമ്പ് / താവളം" },
+                    { en: "Adventure", ml: "സാഹസിക യാത്ര" },
+                    { en: "Viewpoint", ml: "കാഴ്ചസ്ഥലം" },
+                    { en: "Expedition", ml: "പര്യവേക്ഷണ യാത്ര" },
+                    { en: "Pilgrimage", ml: "തീർത്ഥാടനം" },
+                    { en: "Cruise", ml: "കപ്പൽയാത്ര" },
+                    { en: "Safari", ml: "വനയാത്ര / സഫാരി" },
+                    { en: "Trekking", ml: "മലകയറ്റം / ട്രെക്കിംഗ്" },
+                    { en: "Hiking", ml: "കാൽനട മലയാത്ര" },
+                    { en: "Camping Tent", ml: "കൂടാരം / ടെന്റ്" },
+                    { en: "Sleeping Bag", ml: "ഉറങ്ങുന്ന സഞ്ചി" },
+                    { en: "Binoculars", ml: "ദൂരദർശിനി / ബൈനോക്കുലർ" },
+                    { en: "Lantern", ml: "റാന്തൽ / വിളക്ക്" },
+                    { en: "Torch", ml: "ടോർച്ച് / കൈവിളക്ക്" },
+                    { en: "Suitcase Lock", ml: "പെട്ടി പൂട്ട്" },
+                    { en: "Trolley", ml: "ട്രോളി ബാഗ്" },
+                    { en: "Handbag", ml: "കൈബാഗ്" },
+                    { en: "Carry-on", ml: "കൂടെ കൊണ്ടുപോകുന്ന ബാഗ്" },
+                    { en: "Baggage Claim", ml: "ലഗേജ് ശേഖരണ കേന്ദ്രം" },
+                    { en: "Lost and Found", ml: "നഷ്ടപ്പെട്ട സാധന വിഭാഗം" },
+                    { en: "Terminal", ml: "ടെർമിനൽ / യാത്രാസമുച്ചയം" },
+                    { en: "Gate", ml: "കവാടം / ഗേറ്റ്" },
+                    { en: "Lounge", ml: "വിശ്രമമുറി / ലോഞ്ച്" },
+                    { en: "Duty Free", ml: "നികുതി രഹിത കട" },
+                    { en: "Security Check", ml: "സുരക്ഷാ പരിശോധന" },
+                    { en: "Metal Detector", ml: "ലോഹ പരിശോധനാ യന്ത്രം" },
+                    { en: "Takeoff", ml: "വിമാനം ഉയരൽ" },
+                    { en: "Landing", ml: "വിമാനം ഇറങ്ങൽ" },
+                    { en: "Turbulence", ml: "വായു ചാഞ്ചാട്ടം" },
+                    { en: "Cabin Crew", ml: "വിമാന ജീവനക്കാർ" },
+                    { en: "Air Hostess", ml: "വിമാന പരിചാരിക" },
+                    { en: "Aisle Seat", ml: "ഇടവഴി സീറ്റ്" },
+                    { en: "Seatbelt", ml: "സുരക്ഷാ ബെൽറ്റ്" },
+                    { en: "Life Jacket", ml: "ജീവരക്ഷാ ജാക്കറ്റ്" },
+                    { en: "Cockpit", ml: "പൈലറ്റ് മുറി" },
+                    { en: "Helicopter", ml: "ഹെലികോപ്റ്റർ" },
+                    { en: "Metro", ml: "മെട്രോ ട്രെയിൻ" },
+                    { en: "Tram", ml: "ട്രാം വണ്ടി" },
+                    { en: "Auto-rickshaw", ml: "ഓട്ടോറിക്ഷ" },
+                    { en: "Scooter", ml: "സ്കൂട്ടർ" },
+                    { en: "Motorcycle", ml: "മോട്ടോർ സൈക്കിൾ" },
+                    { en: "Van", ml: "വാൻ" },
+                    { en: "Coach", ml: "യാത്രാ ബസ് / കോച്ച്" },
+                    { en: "Sleeper", ml: "സ്ലീപ്പർ കോച്ച്" },
+                    { en: "Compartment", ml: "തീവണ്ടി മുറി" },
+                    { en: "Berth", ml: "കിടക്ക സീറ്റ്" },
+                    { en: "Conductor", ml: "കണ്ടക്ടർ" },
+                    { en: "Ticket Counter", ml: "ടിക്കറ്റ് കൗണ്ടർ" },
+                    { en: "Fare", ml: "യാത്രാക്കൂലി" },
+                    { en: "Toll", ml: "റോഡ് ചുങ്കം / ടോൾ" },
+                    { en: "Fine", ml: "പിഴ" },
+                    { en: "Crosswalk", ml: "കാൽനട പാത" },
+                    { en: "Footpath", ml: "നടപ്പാത" },
+                    { en: "Signboard", ml: "സൂചനാ ബോർഡ്" },
+                    { en: "Milestone", ml: "ദൂരക്കല്ല്" },
+                    { en: "Landmark", ml: "അടയാള സ്ഥലം" },
+                    { en: "Detour", ml: "ചുറ്റുവഴി" },
+                    { en: "Shortcut", ml: "കുറുക്കുവഴി" },
+                    { en: "Dead End", ml: "അടഞ്ഞ വഴി" },
+                    { en: "Intersection", ml: "റോഡ് സംഗമം" },
+                    { en: "Roundabout", ml: "റൗണ്ട്ബൗട്ട് / വൃത്തവഴി" },
+                    { en: "Overpass", ml: "മേൽപ്പാലം" },
+                    { en: "Underpass", ml: "അടിപ്പാത" },
+                    { en: "Port", ml: "നൗകാകേന്ദ്രം / പോർട്ട്" },
+                    { en: "Dock", ml: "കപ്പൽ നിർത്തുന്ന സ്ഥലം" },
+                    { en: "Anchor", ml: "നങ്കൂരം" },
+                    { en: "Sailor", ml: "നാവികൻ" },
+                    { en: "Captain", ml: "ക്യാപ്റ്റൻ / കപ്പലുടമ" },
+                    { en: "Houseboat", ml: "ഹൗസ്ബോട്ട് / കെട്ടുവള്ളം" },
+                    { en: "Backwaters", ml: "കായലുകൾ" },
+                    { en: "Lagoon", ml: "കായൽ / ലഗൂൺ" },
+                    { en: "Valley", ml: "താഴ്വര" },
+                    { en: "Plateau", ml: "പീഠഭൂമി" },
+                    { en: "Cave", ml: "ഗുഹ" },
+                    { en: "Cliff", ml: "ചെങ്കുത്തായ പാറ" },
+                    { en: "Glacier", ml: "ഹിമാനി" },
+                    { en: "Volcano", ml: "അഗ്നിപർവ്വതം" },
+                    { en: "Canyon", ml: "ഗർത്തം / മലയിടുക്ക്" },
+                    { en: "Meadow", ml: "പുൽമേട്" },
+                    { en: "Jungle", ml: "കൊടുംകാട്" },
+                    { en: "Wildlife", ml: "വന്യജീവികൾ" },
+                    { en: "Sanctuary", ml: "വന്യജീവി സങ്കേതം" },
+                    { en: "National Park", ml: "ദേശീയോദ്യാനം" },
+                    { en: "Zoo", ml: "മൃഗശാല" },
+                    { en: "Aquarium", ml: "മത്സ്യക്കാഴ്ചശാല" },
+                    { en: "Botanical Garden", ml: "സസ്യോദ്യാനം" },
+                    { en: "Palace", ml: "കൊട്ടാരം" },
+                    { en: "Fort", ml: "കോട്ട" },
+                    { en: "Castle", ml: "ദുർഗ്ഗം / കോട്ട" },
+                    { en: "Lighthouse", ml: "വിളക്കുമാടം" },
+                    { en: "Fountain", ml: "ജലധാര" },
+                    { en: "Square", ml: "ചത്വരം" },
+                    { en: "Bazaar", ml: "ചന്ത / ബസാർ" },
+                    { en: "Homestay", ml: "ഹോംസ്റ്റേ / വീട്ടിലെ താമസം" },
+                    { en: "Lodge", ml: "ലോഡ്ജ് / വിശ്രമകേന്ദ്രം" },
+                    { en: "Motel", ml: "വഴിയോര താമസസ്ഥലം" },
+                    { en: "Dormitory", ml: "പൊതു താമസമുറി" },
+                    { en: "Suite", ml: "ആഡംബര മുറി" },
+                    { en: "Balcony", ml: "ബാൽക്കണി / മുഖപ്പ്" },
+                    { en: "Buffet", ml: "ബുഫേ ഭക്ഷണം" },
+                    { en: "Room Service", ml: "മുറിയിലേക്കുള്ള സേവനം" },
+                    { en: "Housekeeping", ml: "മുറി ശുചീകരണം" },
+                    { en: "Laundry", ml: "വസ്ത്രമലക്കൽ സേവനം" },
+                    { en: "Itinerary", ml: "യാത്രാപരിപാടി പട്ടിക" },
+                    { en: "Travel Insurance", ml: "യാത്രാ ഇൻഷുറൻസ്" },
+                    { en: "Local Time", ml: "പ്രാദേശിക സമയം" },
+                    { en: "Time Zone", ml: "സമയമേഖല" },
+                    { en: "Jet Lag", ml: "വിമാനയാത്രാ ക്ഷീണം" },
+                    { en: "Phrasebook", ml: "വാക്യസഹായി" },
+                    { en: "Postcard", ml: "പോസ്റ്റ്കാർഡ്" },
+                    { en: "Stamp", ml: "തപാൽ മുദ്ര" },
+                    { en: "Embassy", ml: "സ്ഥാനപതി കാര്യാലയം" },
+                    { en: "Consulate", ml: "കോൺസുലേറ്റ്" },
+                    { en: "Travel Agency", ml: "യാത്രാ ഏജൻസി" },
+                    { en: "Brochure", ml: "യാത്രാ ലഘുലേഖ" },
+                    { en: "Feedback", ml: "യാത്രാ അനുഭവം" },
+                    { en: "Photography", ml: "ഛായാഗ്രഹണം" },
+                    { en: "Panorama", ml: "വിശാലദൃശ്യം" },
+                    { en: "Horizon", ml: "ചക്രവാളം" },
+                    { en: "Breeze", ml: "ഇളംകാറ്റ്" },
+                    { en: "Fog", ml: "മൂടൽമഞ്ഞ്" },
+                    { en: "Mist", ml: "നേരിയ മഞ്ഞ്" },
+                    { en: "Snow", ml: "മഞ്ഞ്" },
+                    { en: "Storm", ml: "കൊടുങ്കാറ്റ്" },
+                    { en: "Hospitality", ml: "ആതിഥ്യമര്യാദ" }
+                ]
+            },
+            {
+                id: "food",
+                title: "Food",
+                subtitle: "Food and cooking words",
+                words: [
+                    { en: "Food", ml: "ഭക്ഷണം" },
+                    { en: "Meal", ml: "ആഹാരം / ഊണ്" },
+                    { en: "Breakfast", ml: "പ്രഭാതഭക്ഷണം" },
+                    { en: "Lunch", ml: "ഉച്ചഭക്ഷണം" },
+                    { en: "Dinner", ml: "അത്താഴം" },
+                    { en: "Snack", ml: "ലഘുഭക്ഷണം" },
+                    { en: "Rice", ml: "ചോറ് / അരി" },
+                    { en: "Wheat", ml: "ഗോതമ്പ്" },
+                    { en: "Flour", ml: "മാവ്" },
+                    { en: "Bread", ml: "റൊട്ടി / ബ്രെഡ്" },
+                    { en: "Egg", ml: "മുട്ട" },
+                    { en: "Milk", ml: "പാൽ" },
+                    { en: "Curd", ml: "തൈര്" },
+                    { en: "Buttermilk", ml: "മോര്" },
+                    { en: "Butter", ml: "വെണ്ണ" },
+                    { en: "Ghee", ml: "നെയ്യ്" },
+                    { en: "Cheese", ml: "ചീസ് / പാൽക്കട്ടി" },
+                    { en: "Sugar", ml: "പഞ്ചസാര" },
+                    { en: "Jaggery", ml: "ശർക്കര" },
+                    { en: "Salt", ml: "ഉപ്പ്" },
+                    { en: "Honey", ml: "തേൻ" },
+                    { en: "Oil", ml: "എണ്ണ" },
+                    { en: "Coconut", ml: "തേങ്ങ" },
+                    { en: "Tea", ml: "ചായ" },
+                    { en: "Coffee", ml: "കാപ്പി" },
+                    { en: "Juice", ml: "പഴച്ചാർ / ജ്യൂസ്" },
+                    { en: "Soup", ml: "സൂപ്പ്" },
+                    { en: "Salad", ml: "സാലഡ് / പച്ചക്കറി കൂട്ടാൻ" },
+                    { en: "Curry", ml: "കറി" },
+                    { en: "Pickle", ml: "അച്ചാർ" },
+                    { en: "Dessert", ml: "മധുരപലഹാരം" },
+                    { en: "Cake", ml: "കേക്ക്" },
+                    { en: "Biscuit", ml: "ബിസ്കറ്റ്" },
+                    { en: "Fruit", ml: "പഴം" },
+                    { en: "Banana", ml: "വാഴപ്പഴം" },
+                    { en: "Apple", ml: "ആപ്പിൾ" },
+                    { en: "Mango", ml: "മാമ്പഴം" },
+                    { en: "Orange", ml: "ഓറഞ്ച് / മധുരനാരങ്ങ" },
+                    { en: "Grape", ml: "മുന്തിരി" },
+                    { en: "Pineapple", ml: "കൈതച്ചക്ക" },
+                    { en: "Papaya", ml: "പപ്പായ" },
+                    { en: "Watermelon", ml: "തണ്ണിമത്തൻ" },
+                    { en: "Guava", ml: "പേരയ്ക്ക" },
+                    { en: "Lemon", ml: "ചെറുനാരങ്ങ" },
+                    { en: "Vegetable", ml: "പച്ചക്കറി" },
+                    { en: "Onion", ml: "ഉള്ളി / സവാള" },
+                    { en: "Garlic", ml: "വെളുത്തുള്ളി" },
+                    { en: "Ginger", ml: "ഇഞ്ചി" },
+                    { en: "Tomato", ml: "തക്കാളി" },
+                    { en: "Potato", ml: "ഉരുളക്കിഴങ്ങ്" },
+                    { en: "Carrot", ml: "കാരറ്റ്" },
+                    { en: "Cabbage", ml: "കാബേജ് / മുട്ടക്കോസ്" },
+                    { en: "Spinach", ml: "ചീര" },
+                    { en: "Cucumber", ml: "വെള്ളരിക്ക" },
+                    { en: "Pumpkin", ml: "മത്തങ്ങ" },
+                    { en: "Brinjal", ml: "വഴുതനങ്ങ" },
+                    { en: "Beans", ml: "ബീൻസ് / പയർ" },
+                    { en: "Peas", ml: "പട്ടാണിപ്പയർ" },
+                    { en: "Chili", ml: "മുളക്" },
+                    { en: "Coriander", ml: "മല്ലി / മല്ലിയില" },
+                    { en: "Curry Leaf", ml: "കറിവേപ്പില" },
+                    { en: "Spice", ml: "സുഗന്ധവ്യഞ്ജനം" },
+                    { en: "Pepper", ml: "കുരുമുളക്" },
+                    { en: "Turmeric", ml: "മഞ്ഞൾ" },
+                    { en: "Cumin", ml: "ജീരകം" },
+                    { en: "Cardamom", ml: "ഏലയ്ക്ക" },
+                    { en: "Clove", ml: "ഗ്രാമ്പൂ" },
+                    { en: "Cinnamon", ml: "കറുവപ്പട്ട" },
+                    { en: "Mustard", ml: "കടുക്" },
+                    { en: "Tamarind", ml: "പുളി" },
+                    { en: "Almond", ml: "ബദാം" },
+                    { en: "Cashew", ml: "കശുവണ്ടി" },
+                    { en: "Peanut", ml: "നിലക്കടല" },
+                    { en: "Fish", ml: "മത്സ്യം / മീൻ" },
+                    { en: "Meat", ml: "മാംസം" },
+                    { en: "Chicken", ml: "കോഴിയിറച്ചി" },
+                    { en: "Mutton", ml: "ആട്ടിറച്ചി" },
+                    { en: "Prawn", ml: "ചെമ്മീൻ" },
+                    { en: "Sweet", ml: "മധുരമുള്ള" },
+                    { en: "Sour", ml: "പുളിയുള്ള" },
+                    { en: "Bitter", ml: "കയ്പുള്ള" },
+                    { en: "Spicy", ml: "എരിവുള്ള" },
+                    { en: "Salty", ml: "ഉപ്പുള്ള" },
+                    { en: "Delicious", ml: "രുചികരമായ" },
+                    { en: "Fresh", ml: "പുതിയ / ശുദ്ധമായ" },
+                    { en: "Hot", ml: "ചൂടുള്ള" },
+                    { en: "Cold", ml: "തണുത്ത" },
+                    { en: "Raw", ml: "വേവിക്കാത്ത / പച്ച" },
+                    { en: "Ripe", ml: "പഴുത്ത" },
+                    { en: "Cook", ml: "പാചകം ചെയ്യുക" },
+                    { en: "Boil", ml: "തിളപ്പിക്കുക" },
+                    { en: "Fry", ml: "വറുക്കുക" },
+                    { en: "Bake", ml: "ചുട്ടെടുക്കുക" },
+                    { en: "Roast", ml: "പൊരിക്കുക" },
+                    { en: "Steam", ml: "ആവിയിൽ വേവിക്കുക" },
+                    { en: "Chop", ml: "ചെറുതായി അരിയുക" },
+                    { en: "Peel", ml: "തൊലി കളയുക" },
+                    { en: "Grind", ml: "അരയ്ക്കുക" },
+                    { en: "Mix", ml: "കലർത്തുക" },
+                    { en: "Serve", ml: "വിളമ്പുക" },
+                    { en: "Taste", ml: "രുചി" },
+                    { en: "Recipe", ml: "പാചകക്കുറിപ്പ്" },
+                    { en: "Ingredient", ml: "ചേരുവ" },
+                    { en: "Hungry", ml: "വിശപ്പുള്ള" },
+                    { en: "Thirsty", ml: "ദാഹമുള്ള" },
+                    { en: "Appetizer", ml: "വിശപ്പുണർത്തുന്ന വിഭവം" },
+                    { en: "Main Course", ml: "പ്രധാന വിഭവം" },
+                    { en: "Side Dish", ml: "അനുബന്ധ വിഭവം" },
+                    { en: "Beverage", ml: "പാനീയം" },
+                    { en: "Smoothie", ml: "പഴച്ചാർ മിശ്രിതം" },
+                    { en: "Milkshake", ml: "മിൽക്ക് ഷേക്ക്" },
+                    { en: "Lemonade", ml: "നാരങ്ങാവെള്ളം" },
+                    { en: "Coconut Water", ml: "ഇളനീർ" },
+                    { en: "Ice Cream", ml: "ഐസ്ക്രീം" },
+                    { en: "Pudding", ml: "പുഡിംഗ് / പായസം" },
+                    { en: "Pastry", ml: "പേസ്ട്രി" },
+                    { en: "Cookie", ml: "കുക്കി / മധുര ബിസ്കറ്റ്" },
+                    { en: "Chocolate", ml: "ചോക്ലേറ്റ്" },
+                    { en: "Candy", ml: "മിഠായി" },
+                    { en: "Jam", ml: "ജാം" },
+                    { en: "Sauce", ml: "സോസ്" },
+                    { en: "Vinegar", ml: "വിനാഗിരി" },
+                    { en: "Cream", ml: "പാൽപ്പാട / ക്രീം" },
+                    { en: "Yogurt", ml: "യോഗർട്ട് / കട്ടത്തൈര്" },
+                    { en: "Paneer", ml: "പനീർ" },
+                    { en: "Tofu", ml: "ടോഫു / സോയ പാൽക്കട്ടി" },
+                    { en: "Oats", ml: "ഓട്സ്" },
+                    { en: "Barley", ml: "ബാർലി / യവം" },
+                    { en: "Millet", ml: "ചാമ / ചെറുധാന്യം" },
+                    { en: "Lentil", ml: "പരിപ്പ്" },
+                    { en: "Chickpea", ml: "കടല" },
+                    { en: "Green Gram", ml: "ചെറുപയർ" },
+                    { en: "Black Gram", ml: "ഉഴുന്ന്" },
+                    { en: "Noodles", ml: "നൂഡിൽസ്" },
+                    { en: "Pasta", ml: "പാസ്ത" },
+                    { en: "Sandwich", ml: "സാൻഡ്‌വിച്ച്" },
+                    { en: "Burger", ml: "ബർഗർ" },
+                    { en: "Pizza", ml: "പിസ്സ" },
+                    { en: "Pancake", ml: "പാൻകേക്ക് / ദോശമാതൃക" },
+                    { en: "Omelette", ml: "ഓംലെറ്റ്" },
+                    { en: "Porridge", ml: "കഞ്ഞി / കുറുക്ക്" },
+                    { en: "Stew", ml: "സ്റ്റൂ / കുറുകിയ കറി" },
+                    { en: "Gravy", ml: "ചാറ്" },
+                    { en: "Chutney", ml: "ചമ്മന്തി" },
+                    { en: "Papad", ml: "പപ്പടം" },
+                    { en: "Chips", ml: "ചിപ്സ് / ഉപ്പേരി" },
+                    { en: "Popcorn", ml: "പോപ്പ്കോൺ" },
+                    { en: "Pomegranate", ml: "മാതളനാരങ്ങ" },
+                    { en: "Jackfruit", ml: "ചക്ക" },
+                    { en: "Strawberry", ml: "സ്ട്രോബെറി" },
+                    { en: "Blueberry", ml: "ബ്ലൂബെറി" },
+                    { en: "Plum", ml: "പ്ലം" },
+                    { en: "Peach", ml: "പീച്ച്" },
+                    { en: "Pear", ml: "പെയർ / സബർജിൽ" },
+                    { en: "Cherry", ml: "ചെറി" },
+                    { en: "Fig", ml: "അത്തിപ്പഴം" },
+                    { en: "Dates", ml: "ഈന്തപ്പഴം" },
+                    { en: "Raisin", ml: "ഉണക്കമുന്തിരി" },
+                    { en: "Walnut", ml: "വാൽനട്ട്" },
+                    { en: "Pistachio", ml: "പിസ്ത" },
+                    { en: "Sesame", ml: "എള്ള്" },
+                    { en: "Cauliflower", ml: "കോളിഫ്ലവർ" },
+                    { en: "Broccoli", ml: "ബ്രോക്കോളി" },
+                    { en: "Okra", ml: "വെണ്ടയ്ക്ക" },
+                    { en: "Bitter Gourd", ml: "പാവയ്ക്ക" },
+                    { en: "Snake Gourd", ml: "പടവലങ്ങ" },
+                    { en: "Bottle Gourd", ml: "ചുരയ്ക്ക" },
+                    { en: "Drumstick", ml: "മുരിങ്ങയ്ക്ക" },
+                    { en: "Yam", ml: "ചേന" },
+                    { en: "Tapioca", ml: "കപ്പ / മരച്ചീനി" },
+                    { en: "Sweet Potato", ml: "മധുരക്കിഴങ്ങ്" },
+                    { en: "Beetroot", ml: "ബീറ്റ്റൂട്ട്" },
+                    { en: "Radish", ml: "മുള്ളങ്കി" },
+                    { en: "Turnip", ml: "ടർണിപ്പ്" },
+                    { en: "Mushroom", ml: "കൂൺ" },
+                    { en: "Corn", ml: "ചോളം" },
+                    { en: "Bell Pepper", ml: "ക്യാപ്സിക്കം" },
+                    { en: "Mint", ml: "പുതിന" },
+                    { en: "Basil", ml: "തുളസി" },
+                    { en: "Fennel", ml: "പെരുംജീരകം" },
+                    { en: "Fenugreek", ml: "ഉലുവ" },
+                    { en: "Nutmeg", ml: "ജാതിക്ക" },
+                    { en: "Saffron", ml: "കുങ്കുമപ്പൂവ്" },
+                    { en: "Star Anise", ml: "തക്കോലം" },
+                    { en: "Bay Leaf", ml: "വയണയില" },
+                    { en: "Cardamom Pod", ml: "ഏലം" },
+                    { en: "Sardine", ml: "മത്തി / ചാള" },
+                    { en: "Mackerel", ml: "അയല" },
+                    { en: "Crab", ml: "ഞണ്ട്" },
+                    { en: "Lobster", ml: "കൊഞ്ച്" },
+                    { en: "Beef", ml: "മാട്ടിറച്ചി" },
+                    { en: "Duck", ml: "താറാവ്" },
+                    { en: "Vegetarian", ml: "സസ്യാഹാരി" },
+                    { en: "Non-vegetarian", ml: "മാംസാഹാരി" },
+                    { en: "Organic", ml: "ജൈവ" },
+                    { en: "Crispy", ml: "മൊരിഞ്ഞ" },
+                    { en: "Crunchy", ml: "കടിച്ചാൽ പൊട്ടുന്ന" },
+                    { en: "Juicy", ml: "നീരുള്ള" },
+                    { en: "Creamy", ml: "ക്രീം പോലുള്ള" },
+                    { en: "Tender", ml: "മൃദുവായ" },
+                    { en: "Stale", ml: "പഴകിയ" },
+                    { en: "Spoiled", ml: "കേടായ" },
+                    { en: "Savor", ml: "ആസ്വദിക്കുക" },
+                    { en: "Swallow", ml: "വിഴുങ്ങുക" },
+                    { en: "Chew", ml: "ചവയ്ക്കുക" },
+                    { en: "Sip", ml: "ചെറുതായി കുടിക്കുക" },
+                    { en: "Pour", ml: "ഒഴിക്കുക" },
+                    { en: "Stir", ml: "ഇളക്കുക" },
+                    { en: "Slice", ml: "കനംകുറച്ച് അരിയുക" },
+                    { en: "Grate", ml: "ചിരകുക" },
+                    { en: "Knead", ml: "കുഴയ്ക്കുക" },
+                    { en: "Marinate", ml: "മസാല പുരട്ടി വയ്ക്കുക" },
+                    { en: "Simmer", ml: "ചെറുതീയിൽ വേവിക്കുക" },
+                    { en: "Grill", ml: "ഗ്രിൽ ചെയ്യുക" },
+                    { en: "Saute", ml: "വഴറ്റുക" },
+                    { en: "Freeze", ml: "തണുപ്പിച്ചുകട്ടയാക്കുക" },
+                    { en: "Melt", ml: "ഉരുക്കുക" },
+                    { en: "Pan", ml: "പാൻ / ചട്ടി" },
+                    { en: "Pot", ml: "കലം / പാത്രം" },
+                    { en: "Plate", ml: "പ്ലേറ്റ് / തട്ട്" },
+                    { en: "Bowl", ml: "കിണ്ണം" },
+                    { en: "Spoon", ml: "കയ്യിൽ / സ്പൂൺ" },
+                    { en: "Fork", ml: "മുള്ള് കരണ്ടി" },
+                    { en: "Knife", ml: "കത്തി" },
+                    { en: "Napkin", ml: "കൈ തുടയ്ക്കുന്ന തുണി" },
+                    { en: "Chef", ml: "പ്രധാന പാചകക്കാരൻ" },
+                    { en: "Restaurant", ml: "ഭക്ഷണശാല / റെസ്റ്റോറന്റ്" }
+                ]
+            },
+            {
+                id: "office",
+                title: "Office",
+                subtitle: "Workplace vocabulary",
+                words: [
+                    { en: "Office", ml: "ഓഫീസ് / കാര്യാലയം" },
+                    { en: "Workplace", ml: "ജോലിസ്ഥലം" },
+                    { en: "Employee", ml: "ജീവനക്കാരൻ" },
+                    { en: "Employer", ml: "തൊഴിലുടമ" },
+                    { en: "Manager", ml: "മാനേജർ / കാര്യനിർവാഹകൻ" },
+                    { en: "Director", ml: "ഡയറക്ടർ / സംവിധായകൻ" },
+                    { en: "Supervisor", ml: "മേൽനോട്ടക്കാരൻ" },
+                    { en: "Colleague", ml: "സഹപ്രവർത്തകൻ" },
+                    { en: "Team", ml: "സംഘം" },
+                    { en: "Leader", ml: "നേതാവ്" },
+                    { en: "Staff", ml: "ജീവനക്കാർ" },
+                    { en: "Intern", ml: "പരിശീലനാർത്ഥി" },
+                    { en: "Receptionist", ml: "സ്വീകരണ ഉദ്യോഗസ്ഥൻ" },
+                    { en: "Assistant", ml: "സഹായി / അസിസ്റ്റന്റ്" },
+                    { en: "Department", ml: "വിഭാഗം" },
+                    { en: "Human Resources", ml: "മനുഷ്യവിഭവശേഷി വിഭാഗം" },
+                    { en: "Finance", ml: "ധനകാര്യ വിഭാഗം" },
+                    { en: "Administration", ml: "ഭരണവിഭാഗം" },
+                    { en: "Meeting", ml: "യോഗം / മീറ്റിംഗ്" },
+                    { en: "Conference", ml: "സമ്മേളനം" },
+                    { en: "Agenda", ml: "ചർച്ചാവിഷയം / കാര്യപരിപാടി" },
+                    { en: "Minutes", ml: "യോഗക്കുറിപ്പ്" },
+                    { en: "Presentation", ml: "അവതരണം" },
+                    { en: "Discussion", ml: "ചർച്ച" },
+                    { en: "Decision", ml: "തീരുമാനം" },
+                    { en: "Approval", ml: "അംഗീകാരം" },
+                    { en: "Feedback", ml: "പ്രതികരണം / അഭിപ്രായം" },
+                    { en: "Report", ml: "റിപ്പോർട്ട് / വിവരണം" },
+                    { en: "Document", ml: "രേഖ" },
+                    { en: "File", ml: "ഫയൽ / പ്രമാണം" },
+                    { en: "Form", ml: "ഫോം / അപേക്ഷാഫോം" },
+                    { en: "Application", ml: "അപേക്ഷ" },
+                    { en: "Notice", ml: "അറിയിപ്പ് / നോട്ടീസ്" },
+                    { en: "Memo", ml: "കുറിപ്പ് / മെമ്മോ" },
+                    { en: "Letter", ml: "കത്ത്" },
+                    { en: "Email", ml: "ഇമെയിൽ" },
+                    { en: "Signature", ml: "ഒപ്പ്" },
+                    { en: "Stamp", ml: "മുദ്ര / സീൽ" },
+                    { en: "Copy", ml: "പകർപ്പ്" },
+                    { en: "Draft", ml: "കരട് രൂപം" },
+                    { en: "Schedule", ml: "സമയക്രമം" },
+                    { en: "Calendar", ml: "കലണ്ടർ" },
+                    { en: "Appointment", ml: "കൂടിക്കാഴ്ച സമയം" },
+                    { en: "Deadline", ml: "അവസാന തീയതി" },
+                    { en: "Priority", ml: "മുൻഗണന" },
+                    { en: "Task", ml: "ചുമതല / ജോലി" },
+                    { en: "Duty", ml: "കടമ" },
+                    { en: "Responsibility", ml: "ഉത്തരവാദിത്തം" },
+                    { en: "Target", ml: "ലക്ഷ്യം" },
+                    { en: "Progress", ml: "പുരോഗതി" },
+                    { en: "Performance", ml: "പ്രകടനം" },
+                    { en: "Productivity", ml: "ഉൽപ്പാദനക്ഷമത" },
+                    { en: "Efficiency", ml: "കാര്യക്ഷമത" },
+                    { en: "Review", ml: "അവലോകനം" },
+                    { en: "Evaluation", ml: "വിലയിരുത്തൽ" },
+                    { en: "Salary", ml: "ശമ്പളം" },
+                    { en: "Wage", ml: "കൂലി" },
+                    { en: "Bonus", ml: "ബോണസ് / അധികവേതനം" },
+                    { en: "Allowance", ml: "ബത്ത / അലവൻസ്" },
+                    { en: "Payroll", ml: "ശമ്പളപ്പട്ടിക" },
+                    { en: "Overtime", ml: "അധികസമയ ജോലി" },
+                    { en: "Shift", ml: "ഷിഫ്റ്റ് / ജോലിസമയ ക്രമം" },
+                    { en: "Break", ml: "ഇടവേള" },
+                    { en: "Attendance", ml: "ഹാജർ" },
+                    { en: "Leave", ml: "അവധി" },
+                    { en: "Sick Leave", ml: "രോഗാവധി" },
+                    { en: "Vacation", ml: "ദീർഘാവധി" },
+                    { en: "Permission", ml: "അനുവാദം" },
+                    { en: "Late", ml: "വൈകി എത്തൽ" },
+                    { en: "Absent", ml: "ഹാജരില്ലാത്ത" },
+                    { en: "Present", ml: "ഹാജരായ" },
+                    { en: "Hiring", ml: "നിയമനം" },
+                    { en: "Recruitment", ml: "ഉദ്യോഗാർത്ഥി തിരഞ്ഞെടുപ്പ്" },
+                    { en: "Interview", ml: "അഭിമുഖം" },
+                    { en: "Resume", ml: "ബയോഡാറ്റ / റെസ്യൂമെ" },
+                    { en: "Offer Letter", ml: "നിയമന വാഗ്ദാന കത്ത്" },
+                    { en: "Joining", ml: "ജോലിയിൽ ചേരൽ" },
+                    { en: "Probation", ml: "പരിശീലന കാലയളവ്" },
+                    { en: "Promotion", ml: "സ്ഥാനക്കയറ്റം" },
+                    { en: "Transfer", ml: "സ്ഥലംമാറ്റം" },
+                    { en: "Increment", ml: "ശമ്പള വർദ്ധനവ്" },
+                    { en: "Resignation", ml: "രാജി" },
+                    { en: "Retirement", ml: "വിരമിക്കൽ" },
+                    { en: "Experience", ml: "പരിചയം" },
+                    { en: "Qualification", ml: "യോഗ്യത" },
+                    { en: "Policy", ml: "നയം" },
+                    { en: "Rule", ml: "ചട്ടം / നിയമം" },
+                    { en: "Guideline", ml: "മാർഗ്ഗനിർദ്ദേശം" },
+                    { en: "Complaint", ml: "പരാതി" },
+                    { en: "Solution", ml: "പരിഹാരം" },
+                    { en: "Support", ml: "പിന്തുണ" },
+                    { en: "Coordination", ml: "ഏകോപനം" },
+                    { en: "Communication", ml: "ആശയവിനിമയം" },
+                    { en: "Confidential", ml: "രഹസ്യാത്മകം" },
+                    { en: "Archive", ml: "രേഖാശേഖരം" },
+                    { en: "Stationery", ml: "എഴുത്തുസാമഗ്രികൾ" },
+                    { en: "Stapler", ml: "സ്റ്റേപ്ലർ" },
+                    { en: "Binder", ml: "ബൈൻഡർ" },
+                    { en: "Desk", ml: "ഓഫീസ് മേശ" },
+                    { en: "Cabin", ml: "ക്യാബിൻ / ചെറുമുറി" },
+                    { en: "Lobby", ml: "ലോബി / കാത്തിരിപ്പുമുറി" },
+                    { en: "ID Card", ml: "തിരിച്ചറിയൽ കാർഡ്" },
+                    { en: "Extension", ml: "ടെലിഫോൺ എക്സ്റ്റൻഷൻ" },
+                    { en: "Submission", ml: "സമർപ്പണം" },
+                    { en: "Follow-up", ml: "തുടർനടപടി" },
+                    { en: "CEO", ml: "ചീഫ് എക്സിക്യൂട്ടീവ് ഓഫീസർ" },
+                    { en: "Founder", ml: "സ്ഥാപകൻ" },
+                    { en: "Vice President", ml: "വൈസ് പ്രസിഡന്റ്" },
+                    { en: "Team Lead", ml: "ടീം ലീഡർ" },
+                    { en: "Mentor", ml: "മാർഗ്ഗദർശി" },
+                    { en: "Trainee", ml: "പരിശീലന ജീവനക്കാരൻ" },
+                    { en: "Apprentice", ml: "തൊഴിൽ പരിശീലനാർത്ഥി" },
+                    { en: "Clerk", ml: "ഗുമസ്തൻ / ക്ലർക്ക്" },
+                    { en: "Accountant", ml: "കണക്കെഴുത്തുകാരൻ" },
+                    { en: "Auditor", ml: "കണക്കുപരിശോധകൻ" },
+                    { en: "Secretary", ml: "കാര്യദർശി / സെക്രട്ടറി" },
+                    { en: "Coordinator", ml: "ഏകോപകൻ" },
+                    { en: "Specialist", ml: "വിദഗ്ധൻ" },
+                    { en: "Analyst", ml: "വിശകലന വിദഗ്ധൻ" },
+                    { en: "Architect", ml: "രൂപകൽപ്പന വിദഗ്ധൻ" },
+                    { en: "Engineer", ml: "എൻജിനീയർ" },
+                    { en: "Designer", ml: "ഡിസൈനർ" },
+                    { en: "Consultant", ml: "ഉപദേശകൻ" },
+                    { en: "Security Guard", ml: "സുരക്ഷാ ജീവനക്കാരൻ" },
+                    { en: "Janitor", ml: "ശുചീകരണ ജീവനക്കാരൻ" },
+                    { en: "Boardroom", ml: "ഭരണസമിതി മുറി" },
+                    { en: "Meeting Room", ml: "യോഗമുറി" },
+                    { en: "Workstation", ml: "ജോലി മേശസ്ഥലം" },
+                    { en: "Cubicle", ml: "ക്യൂബിക്കിൾ / ചെറിയ അറ" },
+                    { en: "Pantry", ml: "പാന്റ്രി / ചായമുറി" },
+                    { en: "Cafeteria", ml: "ഓഫീസ് ഭക്ഷണശാല" },
+                    { en: "Elevator", ml: "ലിഫ്റ്റ് / ഉയർച്ച യന്ത്രം" },
+                    { en: "Staircase", ml: "കോണിപ്പടി" },
+                    { en: "Parking Lot", ml: "വാഹന പാർക്കിംഗ്" },
+                    { en: "Swivel Chair", ml: "ചുറ്റുന്ന കസേര" },
+                    { en: "Filing Cabinet", ml: "ഫയൽ അലമാര" },
+                    { en: "Whiteboard", ml: "വെള്ള ബോർഡ്" },
+                    { en: "Bulletin Board", ml: "അറിയിപ്പ് പലക" },
+                    { en: "Photocopier", ml: "ഫോട്ടോകോപ്പി യന്ത്രം" },
+                    { en: "Shredder", ml: "കടലാസ് കീറുന്ന യന്ത്രം" },
+                    { en: "Envelope", ml: "കവർ / എൻവലപ്പ്" },
+                    { en: "Folder", ml: "ഫോൾഡർ" },
+                    { en: "Clipboard", ml: "ക്ലിപ്പ് ബോർഡ്" },
+                    { en: "Paperclip", ml: "പേപ്പർ ക്ലിപ്പ്" },
+                    { en: "Sticky Note", ml: "ഒട്ടിക്കുന്ന കുറിപ്പ്" },
+                    { en: "Notepad", ml: "നോട്ട്പാഡ്" },
+                    { en: "Diary", ml: "ഡയറി" },
+                    { en: "Badge", ml: "ബാഡ്ജ്" },
+                    { en: "Access Card", ml: "പ്രവേശന കാർഡ്" },
+                    { en: "Timesheet", ml: "ജോലിസമയ പട്ടിക" },
+                    { en: "Punch In", ml: "ഹാജർ രേഖപ്പെടുത്തൽ (വരവ്)" },
+                    { en: "Punch Out", ml: "ഹാജർ രേഖപ്പെടുത്തൽ (പോക്ക്)" },
+                    { en: "Work Hours", ml: "ജോലിസമയം" },
+                    { en: "Remote Work", ml: "വീട്ടിലിരുന്നുള്ള ജോലി" },
+                    { en: "Hybrid Work", ml: "സമ്മിശ്ര ജോലിരീതി" },
+                    { en: "On-site", ml: "ഓഫീസിൽ നിന്നുള്ള ജോലി" },
+                    { en: "Work-Life Balance", ml: "ജോലി-ജീവിത സന്തുലനം" },
+                    { en: "Burnout", ml: "അമിത ജോലിക്ഷീണം" },
+                    { en: "Workload", ml: "ജോലിഭാരം" },
+                    { en: "Overload", ml: "അമിത ഭാരം" },
+                    { en: "Delegation", ml: "ചുമതല കൈമാറ്റം" },
+                    { en: "Collaboration", ml: "സഹകരണം" },
+                    { en: "Teamwork", ml: "കൂട്ടായ്മ" },
+                    { en: "Brainstorming", ml: "ആശയസമാഹരണം" },
+                    { en: "Briefing", ml: "ഹ്രസ്വ വിശദീകരണം" },
+                    { en: "Debrief", ml: "ശേഷ അവലോകനം" },
+                    { en: "Standup", ml: "ദൈനംദിന ചെറുയോഗം" },
+                    { en: "Webinar", ml: "ഓൺലൈൻ സെമിനാർ" },
+                    { en: "Teleconference", ml: "ടെലിഫോൺ യോഗം" },
+                    { en: "Video Call", ml: "വീഡിയോ യോഗം" },
+                    { en: "Broadcast", ml: "പൊതു സന്ദേശം" },
+                    { en: "Announcement", ml: "പ്രഖ്യാപനം" },
+                    { en: "Newsletter", ml: "വാർത്താക്കുറിപ്പ്" },
+                    { en: "Circular", ml: "സർക്കുലർ / പൊതു അറിയിപ്പ്" },
+                    { en: "Directive", ml: "നിർദ്ദേശം / ഉത്തരവ്" },
+                    { en: "Approval Form", ml: "അനുമതി ഫോം" },
+                    { en: "Requisition", ml: "ആവശ്യപത്രിക" },
+                    { en: "Reimbursement", ml: "ചെലവ് തിരികെ നൽകൽ" },
+                    { en: "Expense Claim", ml: "ചെലവ് അവകാശവാദം" },
+                    { en: "Travel Allowance", ml: "യാത്രാ ബത്ത" },
+                    { en: "Stipend", ml: "പരിശീലന വേതനം" },
+                    { en: "Gratuity", ml: "സേവന വിരമിക്കൽ ആനുകൂല്യം" },
+                    { en: "Pension", ml: "പെൻഷൻ / അംശാദായം" },
+                    { en: "Provident Fund", ml: "പ്രൊവിഡന്റ് ഫണ്ട്" },
+                    { en: "Payslip", ml: "ശമ്പള സ്ലിപ്പ്" },
+                    { en: "Deduction", ml: "ശമ്പള കുറവ്" },
+                    { en: "Appraisal", ml: "പ്രകടന വിലയിരുത്തൽ" },
+                    { en: "Demotion", ml: "തസ്തിക താഴ്ത്തൽ" },
+                    { en: "Warning", ml: "മുന്നറിയിപ്പ്" },
+                    { en: "Suspension", ml: "സസ്പെൻഷൻ / താൽക്കാലിക വിലക്ക്" },
+                    { en: "Termination", ml: "പിരിച്ചുവിടൽ" },
+                    { en: "Layoff", ml: "തൊഴിൽ വെട്ടിക്കുറവ്" },
+                    { en: "Notice Period", ml: "രാജി മുന്നറിയിപ്പ് കാലം" },
+                    { en: "Handover", ml: "ചുമതല കൈമാറൽ" },
+                    { en: "Exit Interview", ml: "വിടവാങ്ങൽ അഭിമുഖം" },
+                    { en: "Onboarding", ml: "പുതിയ ജീവനക്കാരെ സ്വീകരിക്കൽ" },
+                    { en: "Orientation", ml: "പരിചയപ്പെടുത്തൽ ക്ലാസ്" },
+                    { en: "Induction", ml: "പ്രവേശന പരിശീലനം" },
+                    { en: "Training Manual", ml: "പരിശീലന കൈപ്പുസ്തകം" },
+                    { en: "Checklist", ml: "പരിശോധനാ പട്ടിക" },
+                    { en: "Workflow", ml: "ജോലിക്രമം" },
+                    { en: "Escalation", ml: "ഉന്നതതലത്തിലേക്ക് അറിയിക്കൽ" },
+                    { en: "Resolution", ml: "പരിഹാരം / പ്രമേയം" },
+                    { en: "Turnaround", ml: "പൂർത്തിയാക്കൽ സമയം" },
+                    { en: "Deliverable", ml: "സമർപ്പിക്കേണ്ട ഉൽപ്പന്നം" },
+                    { en: "Roadmap", ml: "പ്രവർത്തന രൂപരേഖ" },
+                    { en: "Objective", ml: "ഉദ്ദേശ്യം / ലക്ഷ്യം" },
+                    { en: "Quarterly Report", ml: "ത്രൈമാസ റിപ്പോർട്ട്" },
+                    { en: "Annual Report", ml: "വാർഷിക റിപ്പോർട്ട്" },
+                    { en: "Spreadsheet", ml: "കണക്കു പട്ടിക / സ്പ്രെഡ്ഷീറ്റ്" },
+                    { en: "Slide Deck", ml: "അവതരണ സ്ലൈഡുകൾ" },
+                    { en: "Attachment", ml: "അനുബന്ധ ഫയൽ" },
+                    { en: "Forward", ml: "മുന്നോട്ട് അയയ്ക്കുക" },
+                    { en: "Reply", ml: "മറുപടി" },
+                    { en: "Carbon Copy", ml: "പകർപ്പ് (CC)" },
+                    { en: "Subject Line", ml: "ഇമെയിൽ വിഷയം" },
+                    { en: "Inbox", ml: "ഇൻബോക്സ്" },
+                    { en: "Outbox", ml: "ഔട്ട്ബോക്സ്" },
+                    { en: "Urgent", ml: "അടിയന്തരമായ" },
+                    { en: "Pending", ml: "തീരുമാനമാകാത്ത / ബാക്കി" },
+                    { en: "Completed", ml: "പൂർത്തിയാക്കിയ" },
+                    { en: "Overdue", ml: "കാലാവധി കഴിഞ്ഞ" },
+                    { en: "Approved", ml: "അംഗീകരിച്ച" },
+                    { en: "Rejected", ml: "നിരസിച്ച" },
+                    { en: "Revised", ml: "പുതുക്കിയ" },
+                    { en: "Finalized", ml: "അന്തിമമാക്കിയ" },
+                    { en: "Professionalism", ml: "തൊഴിൽപരമായ മികവ്" }
+                ]
+            }
+        ];
+
+        const categories = [
+            {
+                id: "parts-of-speech",
+                title: "Parts of Speech",
+                subtitle: "ഭാഷയുടെ ഭാഗങ്ങൾ",
+                words: [
+                    { en: "Noun", ml: "നാമം", note: "Names a person, place, thing, or idea" },
+                    { en: "Pronoun", ml: "സർവ്വനാമം", note: "Used instead of a noun (he, she, it)" },
+                    { en: "Verb", ml: "ക്രിയ", note: "Shows an action or state of being" },
+                    { en: "Adjective", ml: "നാമവിശേഷണം", note: "Describes a noun or pronoun" },
+                    { en: "Adverb", ml: "ക്രിയാവിശേഷണം", note: "Describes a verb, adjective, or adverb" },
+                    { en: "Preposition", ml: "ഗതി / പൂർവ്വപ്രത്യയം", note: "Shows relationship of place or time" },
+                    { en: "Conjunction", ml: "സംയോജക ശബ്ദം", note: "Joins words, phrases, or clauses" },
+                    { en: "Interjection", ml: "വ്യാക്ഷേപകം", note: "Expresses sudden or strong emotion" },
+                    { en: "Determiner", ml: "നിർദ്ദേശക ശബ്ദം", note: "Introduces or specifies a noun (a, the, this)" }
+                ]
+            },
+            {
+                id: "tenses",
+                title: "Tenses",
+                subtitle: "കാലങ്ങൾ",
+                words: [
+                    { en: "Simple Present", ml: "സാമാന്യ വർത്തമാനകാലം", note: "I write — ഞാൻ എഴുതുന്നു" },
+                    { en: "Present Continuous", ml: "അപൂർണ്ണ വർത്തമാനകാലം", note: "I am writing — ഞാൻ എഴുതുകയാണ്" },
+                    { en: "Present Perfect", ml: "പൂർണ്ണ വർത്തമാനകാലം", note: "I have written — ഞാൻ എഴുതിയിട്ടുണ്ട്" },
+                    { en: "Present Perfect Continuous", ml: "പൂർണ്ണ അപൂർണ്ണ വർത്തമാനകാലം", note: "I have been writing — ഞാൻ എഴുതിക്കൊണ്ടിരിക്കുകയാണ്" },
+                    { en: "Simple Past", ml: "സാമാന്യ ഭൂതകാലം", note: "I wrote — ഞാൻ എഴുതി" },
+                    { en: "Past Continuous", ml: "അപൂർണ്ണ ഭൂതകാലം", note: "I was writing — ഞാൻ എഴുതുകയായിരുന്നു" },
+                    { en: "Past Perfect", ml: "പൂർണ്ണ ഭൂതകാലം", note: "I had written — ഞാൻ എഴുതിയിരുന്നു" },
+                    { en: "Past Perfect Continuous", ml: "പൂർണ്ണ അപൂർണ്ണ ഭൂതകാലം", note: "I had been writing — ഞാൻ എഴുതിക്കൊണ്ടിരിക്കുകയായിരുന്നു" },
+                    { en: "Simple Future", ml: "സാമാന്യ ഭാവികാലം", note: "I will write — ഞാൻ എഴുതും" },
+                    { en: "Future Continuous", ml: "അപൂർണ്ണ ഭാവികാലം", note: "I will be writing — ഞാൻ എഴുതുകയായിരിക്കും" },
+                    { en: "Future Perfect", ml: "പൂർണ്ണ ഭാവികാലം", note: "I will have written — ഞാൻ എഴുതിയിരിക്കും" },
+                    { en: "Future Perfect Continuous", ml: "പൂർണ്ണ അപൂർണ്ണ ഭാവികാലം", note: "I will have been writing — ഞാൻ എഴുതിക്കൊണ്ടിരിക്കുകയായിരിക്കും" }
+                ]
+            },
+            {
+                id: "nouns",
+                title: "Nouns",
+                subtitle: "നാമങ്ങൾ",
+                words: [
+                    { en: "Book", ml: "പുസ്തകം" },
+                    { en: "House", ml: "വീട്" },
+                    { en: "Water", ml: "വെള്ളം" },
+                    { en: "Teacher", ml: "അധ്യാപകൻ / അധ്യാപിക" },
+                    { en: "Friend", ml: "സുഹൃത്ത്" },
+                    { en: "City", ml: "നഗരം" },
+                    { en: "Time", ml: "സമയം" },
+                    { en: "Love", ml: "സ്നേഹം" },
+                    { en: "Knowledge", ml: "അറിവ്" },
+                    { en: "Freedom", ml: "സ്വാതന്ത്ര്യം" },
+                    { en: "Child", ml: "കുട്ടി" },
+                    { en: "Morning", ml: "രാവിലെ" },
+                    { en: "Family", ml: "കുടുംബം" },
+                    { en: "Nature", ml: "പ്രകൃതി" },
+                    { en: "Truth", ml: "സത്യം" }
+                ]
+            },
+            {
+                id: "pronouns",
+                title: "Pronouns",
+                subtitle: "സർവ്വനാമങ്ങൾ",
+                words: [
+                    { en: "I", ml: "ഞാൻ" },
+                    { en: "We", ml: "ഞങ്ങൾ / നമ്മൾ" },
+                    { en: "You", ml: "നീ / നിങ്ങൾ / താങ്കൾ" },
+                    { en: "He", ml: "അവൻ / അദ്ദേഹം" },
+                    { en: "She", ml: "അവൾ / അവർ" },
+                    { en: "It", ml: "അത്" },
+                    { en: "They", ml: "അവർ / അവ" },
+                    { en: "Me", ml: "എന്നെ / എനിക്ക്" },
+                    { en: "Us", ml: "ഞങ്ങളെ / നമ്മെ" },
+                    { en: "Him", ml: "അവനെ / അദ്ദേഹത്തെ" },
+                    { en: "Her", ml: "അവളെ / അവൾക്ക്" },
+                    { en: "Them", ml: "അവരെ / അവയെ" },
+                    { en: "My / Mine", ml: "എന്റെ / എന്റേത്" },
+                    { en: "This / That", ml: "ഇത് / അത്" },
+                    { en: "Who / Which", ml: "ആര് / ഏത്" }
+                ]
+            },
+            {
+                id: "verbs",
+                title: "Verbs",
+                subtitle: "ക്രിയകൾ",
+                words: [
+                    { en: "Go", ml: "പോകുക" },
+                    { en: "Come", ml: "വരുക" },
+                    { en: "Eat", ml: "കഴിക്കുക" },
+                    { en: "Drink", ml: "കുടിക്കുക" },
+                    { en: "Read", ml: "വായിക്കുക" },
+                    { en: "Write", ml: "എഴുതുക" },
+                    { en: "Speak", ml: "സംസാരിക്കുക" },
+                    { en: "Listen", ml: "കേൾക്കുക / ശ്രദ്ധിക്കുക" },
+                    { en: "Learn", ml: "പഠിക്കുക" },
+                    { en: "Work", ml: "ജോലി ചെയ്യുക" },
+                    { en: "Sleep", ml: "ഉറങ്ങുക" },
+                    { en: "Run", ml: "ഓടുക" },
+                    { en: "Help", ml: "സഹായിക്കുക" },
+                    { en: "Think", ml: "ചിന്തിക്കുക" },
+                    { en: "Understand", ml: "മനസ്സിലാക്കുക" }
+                ]
+            },
+            {
+                id: "adjectives",
+                title: "Adjectives",
+                subtitle: "നാമവിശേഷണങ്ങൾ",
+                words: [
+                    { en: "Good", ml: "നല്ല" },
+                    { en: "Bad", ml: "മോശം" },
+                    { en: "Big", ml: "വലിയ" },
+                    { en: "Small", ml: "ചെറിയ" },
+                    { en: "Beautiful", ml: "സുന്ദരമായ / മനോഹരമായ" },
+                    { en: "Honest", ml: "സത്യസന്ധമായ" },
+                    { en: "Important", ml: "പ്രധാനപ്പെട്ട" },
+                    { en: "Happy", ml: "സന്തോഷമുള്ള" },
+                    { en: "Sad", ml: "ദുഃഖിതമായ" },
+                    { en: "Fast", ml: "വേഗമുള്ള" },
+                    { en: "Slow", ml: "പതുക്കെയുള്ള" },
+                    { en: "Strong", ml: "ശക്തമായ" },
+                    { en: "Easy", ml: "എളുപ്പമുള്ള" },
+                    { en: "Difficult", ml: "ബുദ്ധിമുട്ടുള്ള" },
+                    { en: "New", ml: "പുതിയ" }
+                ]
+            },
+            {
+                id: "adverbs",
+                title: "Adverbs",
+                subtitle: "ക്രിയാവിശേഷണങ്ങൾ",
+                words: [
+                    { en: "Quickly", ml: "വേഗത്തിൽ" },
+                    { en: "Slowly", ml: "പതുക്കെ" },
+                    { en: "Carefully", ml: "ശ്രദ്ധയോടെ" },
+                    { en: "Happily", ml: "സന്തോഷത്തോടെ" },
+                    { en: "Always", ml: "എപ്പോഴും" },
+                    { en: "Never", ml: "ഒരിക്കലും അല്ല" },
+                    { en: "Sometimes", ml: "ചിലപ്പോൾ" },
+                    { en: "Often", ml: "പലപ്പോഴും" },
+                    { en: "Today", ml: "ഇന്ന്" },
+                    { en: "Yesterday", ml: "ഇന്നലെ" },
+                    { en: "Tomorrow", ml: "നാളെ" },
+                    { en: "Here", ml: "ഇവിടെ" },
+                    { en: "There", ml: "അവിടെ" },
+                    { en: "Very", ml: "വളരെ" },
+                    { en: "Together", ml: "ഒരുമിച്ച്" }
+                ]
+            },
+            {
+                id: "prepositions",
+                title: "Prepositions",
+                subtitle: "ഗതികൾ / പൂർവ്വപ്രത്യയങ്ങൾ",
+                words: [
+                    { en: "In", ml: "ഉള്ളിൽ / അകത്ത്" },
+                    { en: "On", ml: "മുകളിൽ / മേൽ" },
+                    { en: "At", ml: "-ൽ / അടുത്ത്" },
+                    { en: "Under", ml: "താഴെ / അടിയിൽ" },
+                    { en: "Over", ml: "മുകളിലൂടെ / മീതെ" },
+                    { en: "Between", ml: "ഇടയിൽ (രണ്ടിനിടയിൽ)" },
+                    { en: "Among", ml: "ഇടയിൽ (പലതിനിടയിൽ)" },
+                    { en: "Behind", ml: "പിന്നിൽ" },
+                    { en: "In front of", ml: "മുന്നിൽ" },
+                    { en: "Beside", ml: "അരികിൽ / സമീപത്ത്" },
+                    { en: "With", ml: "കൂടെ / കൊണ്ട്" },
+                    { en: "Without", ml: "ഇല്ലാതെ" },
+                    { en: "From", ml: "മുതൽ / -ൽ നിന്ന്" },
+                    { en: "To", ml: "വരെ / -ലേക്ക്" },
+                    { en: "Before / After", ml: "മുമ്പ് / ശേഷം" }
+                ]
+            },
+            {
+                id: "conjunctions",
+                title: "Conjunctions",
+                subtitle: "സംയോജക ശബ്ദങ്ങൾ",
+                words: [
+                    { en: "And", ml: "ഉം / കൂടാതെ" },
+                    { en: "But", ml: "പക്ഷേ / എന്നാൽ" },
+                    { en: "Or", ml: "അല്ലെങ്കിൽ" },
+                    { en: "Because", ml: "കാരണം / എന്നതിനാൽ" },
+                    { en: "So", ml: "അതിനാൽ / അതുകൊണ്ട്" },
+                    { en: "Although", ml: "എന്നിരുന്നാലും / എങ്കിലും" },
+                    { en: "If", ml: "എങ്കിൽ" },
+                    { en: "Unless", ml: "അല്ലെങ്കിൽ / ഇല്ലെങ്കിൽ" },
+                    { en: "Until", ml: "വരെ" },
+                    { en: "While", ml: "-മ്പോൾ / സമയത്ത്" },
+                    { en: "Neither... nor", ml: "...ഉം അല്ല, ...ഉം അല്ല" },
+                    { en: "Either... or", ml: "ഒന്നുകിൽ... അല്ലെങ്കിൽ..." }
+                ]
+            },
+            {
+                id: "interjections",
+                title: "Interjections",
+                subtitle: "വ്യാക്ഷേപകങ്ങൾ",
+                words: [
+                    { en: "Hello!", ml: "നമസ്കാരം! / ഹലോ!" },
+                    { en: "Wow!", ml: "ആഹാ! / കൊള്ളാം!" },
+                    { en: "Oh!", ml: "ഓ! / അയ്യോ!" },
+                    { en: "Ouch!", ml: "അയ്യോ! (വേദന)" },
+                    { en: "Hurray!", ml: "ഹായ്! / ജയിച്ചു!" },
+                    { en: "Alas!", ml: "ഹാ! / കഷ്ടം!" },
+                    { en: "Bravo!", ml: "ശബാഷ്! / മിടുക്കൻ!" },
+                    { en: "Oops!", ml: "അയ്യോ, അബദ്ധമായി!" },
+                    { en: "Shh!", ml: "ശ്ശ്! / മിണ്ടാതിരിക്കൂ!" },
+                    { en: "Hey!", ml: "ഹേയ്! / എടോ!" },
+                    { en: "Well done!", ml: "വളരെ നന്നായി!" },
+                    { en: "Oh no!", ml: "അയ്യോ അല്ല!" }
+                ]
+            },
+            {
+                id: "articles",
+                title: "Articles",
+                subtitle: "ഉപപദങ്ങൾ",
+                words: [
+                    { en: "A", ml: "ഒരു", note: "Used before consonant sounds (a book, a university)" },
+                    { en: "An", ml: "ഒരു", note: "Used before vowel sounds (an apple, an hour)" },
+                    { en: "The", ml: "ആ / ഈ", note: "Used for specific or known nouns (the sun, the book)" },
+                    { en: "Definite Article (The)", ml: "നിശ്ചിത ആർട്ടിക്കിൾ", note: "Points to a particular person or thing" },
+                    { en: "Indefinite Article (A / An)", ml: "അനിശ്ചിത ആർട്ടിക്കിൾ", note: "Points to any non-specific singular noun" },
+                    { en: "Zero Article", ml: "ആർട്ടിക്കിൾ ഇല്ലാത്ത ഉപയോഗം", note: "No article with general plurals or names (Water is essential)" }
+                ]
+            },
+            {
+                id: "modal-verbs",
+                title: "Modal Verbs",
+                subtitle: "സഹായക ക്രിയകൾ",
+                words: [
+                    { en: "Can", ml: "കഴിയും / സാധിക്കും", note: "Ability or permission" },
+                    { en: "Could", ml: "കഴിയുമായിരുന്നു / സാധിക്കുമോ", note: "Past ability or polite request" },
+                    { en: "May", ml: "ആകാം / ചെയ്യാമോ", note: "Permission or possibility" },
+                    { en: "Might", ml: "ചിലപ്പോൾ ആകാം", note: "Lower possibility" },
+                    { en: "Must", ml: "തീർച്ചയായും വേണം", note: "Strong obligation or necessity" },
+                    { en: "Should", ml: "ചെയ്യേണ്ടതാണ്", note: "Advice or duty" },
+                    { en: "Shall", ml: "ചെയ്യാം / ചെയ്യുമോ", note: "Suggestion or promise" },
+                    { en: "Will", ml: "ചെയ്യും", note: "Future action or determination" },
+                    { en: "Would", ml: "ചെയ്യുമായിരുന്നു / ചെയ്യാമോ", note: "Polite request or past habit" },
+                    { en: "Ought to", ml: "ചെയ്യേണ്ടതുണ്ട്", note: "Moral duty or expectation" },
+                    { en: "Need to", ml: "ആവശ്യമുണ്ട്", note: "Necessity or requirement" }
+                ]
+            },
+            {
+                id: "active-passive-voice",
+                title: "Active & Passive Voice",
+                subtitle: "കർത്തരി-കർമ്മണി പ്രയോഗങ്ങൾ",
+                words: [
+                    { en: "Active Voice", ml: "കർത്തരി പ്രയോഗം", note: "The subject performs the action" },
+                    { en: "Passive Voice", ml: "കർമ്മണി പ്രയോഗം", note: "The subject receives the action" },
+                    { en: "Subject", ml: "കർത്താവ്", note: "The doer of the action" },
+                    { en: "Object", ml: "കർമ്മം", note: "The receiver of the action" },
+                    { en: "She writes a letter", ml: "അവൾ ഒരു കത്ത് എഴുതുന്നു", note: "Active Voice example" },
+                    { en: "A letter is written by her", ml: "ഒരു കത്ത് അവളാൽ എഴുതപ്പെടുന്നു", note: "Passive Voice example" },
+                    { en: "He ate an apple", ml: "അവൻ ഒരു ആപ്പിൾ കഴിച്ചു", note: "Active Voice example" },
+                    { en: "An apple was eaten by him", ml: "ഒരു ആപ്പിൾ അവനാൽ കഴിക്കപ്പെട്ടു", note: "Passive Voice example" },
+                    { en: "They will help us", ml: "അവർ ഞങ്ങളെ സഹായിക്കും", note: "Active Voice example" },
+                    { en: "We will be helped by them", ml: "ഞങ്ങൾ അവരാൽ സഹായിക്കപ്പെടും", note: "Passive Voice example" }
+                ]
+            },
+            {
+                id: "direct-indirect-speech",
+                title: "Direct & Indirect Speech",
+                subtitle: "പ്രത്യക്ഷവും പരോക്ഷവുമായ സംഭാഷണം",
+                words: [
+                    { en: "Direct Speech", ml: "പ്രത്യക്ഷ സംഭാഷണം", note: "Exact words spoken inside quotation marks" },
+                    { en: "Indirect Speech", ml: "പരോക്ഷ സംഭാഷണം", note: "Reporting what someone said without quotes" },
+                    { en: "Reporting Verb", ml: "റിപ്പോർട്ടിംഗ് ക്രിയ", note: "Verbs like said, told, asked" },
+                    { en: "Now → Then", ml: "ഇപ്പോൾ → അപ്പോൾ", note: "Time change in indirect speech" },
+                    { en: "Today → That day", ml: "ഇന്ന് → അന്ന്", note: "Time change in indirect speech" },
+                    { en: "Tomorrow → The next day", ml: "നാളെ → അടുത്ത ദിവസം", note: "Time change in indirect speech" },
+                    { en: "Yesterday → The previous day", ml: "ഇന്നലെ → തലേദിവസം", note: "Time change in indirect speech" },
+                    { en: "Here → There", ml: "ഇവിടെ → അവിടെ", note: "Place change in indirect speech" },
+                    { en: "This → That", ml: "ഇത് → അത്", note: "Demonstrative change in indirect speech" },
+                    { en: "Ago → Before", ml: "മുമ്പ് → അതിനുമുമ്പ്", note: "Time change in indirect speech" }
+                ]
+            },
+            {
+                id: "sentence-structure",
+                title: "Sentence Structure",
+                subtitle: "വാക്യഘടന",
+                words: [
+                    { en: "Subject", ml: "കർത്താവ്", note: "Who or what the sentence is about" },
+                    { en: "Predicate", ml: "വിധേയം", note: "What is said about the subject" },
+                    { en: "Verb", ml: "ക്രിയ", note: "The action or state word" },
+                    { en: "Object", ml: "കർമ്മം", note: "Receives the action of the verb" },
+                    { en: "Phrase", ml: "ശബ്ദസമൂഹം", note: "Group of words without a full verb" },
+                    { en: "Clause", ml: "ഉപവാക്യം", note: "Group of words with a subject and verb" },
+                    { en: "Simple Sentence", ml: "ലഘുവാക്യം", note: "Contains one independent clause" },
+                    { en: "Compound Sentence", ml: "സംയുക്ത വാക്യം", note: "Joins two independent clauses" },
+                    { en: "Complex Sentence", ml: "സങ്കീർണ്ണ വാക്യം", note: "Main clause with a dependent clause" },
+                    { en: "Declarative Sentence", ml: "പ്രസ്താവനാ വാക്യം", note: "Makes a statement" },
+                    { en: "Interrogative Sentence", ml: "ചോദ്യവാക്യം", note: "Asks a question" },
+                    { en: "Imperative Sentence", ml: "ആജ്ഞാവാക്യം", note: "Gives a command or request" }
+                ]
+            }
+        ];
+
+        function buildWordList(words) {
+            const ul = document.createElement("ul");
+            ul.className = "word-list";
+
+            words.forEach((entry) => {
+                const li = document.createElement("li");
+                li.className = "word-row";
+
+                const top = document.createElement("div");
+                top.className = "word-row-top";
+
+                const en = document.createElement("span");
+                en.className = "word-en";
+                en.textContent = entry.en;
+
+                const ml = document.createElement("span");
+                ml.className = "word-ml";
+                ml.textContent = entry.ml;
+
+                top.appendChild(en);
+                top.appendChild(ml);
+                li.appendChild(top);
+
+                if (entry.note) {
+                    const note = document.createElement("span");
+                    note.className = "word-note";
+                    note.textContent = entry.note;
+                    li.appendChild(note);
+                }
+
+                ul.appendChild(li);
+            });
+
+            return ul;
+        }
+
+        function closeAllCategories() {
+            document.querySelectorAll(".category-item.open").forEach((openItem) => {
+                openItem.classList.remove("open");
+                const openBtn = openItem.querySelector(".category-toggle");
+                const openPanel = openItem.querySelector(".category-panel");
+                if (openBtn) openBtn.setAttribute("aria-expanded", "false");
+                if (openPanel) openPanel.hidden = true;
+            });
+
+            document.querySelectorAll(".category.active").forEach((activeCard) => {
+                activeCard.classList.remove("active");
+                activeCard.setAttribute("aria-expanded", "false");
+            });
+
+            const topicPanel = document.getElementById("topicPanel");
+            if (topicPanel) {
+                topicPanel.hidden = true;
+                topicPanel.innerHTML = "";
+            }
+        }
+
+        function renderTopicCategories() {
+            const grid = document.getElementById("topicCategories");
+            const topicPanel = document.getElementById("topicPanel");
+
+            topicCategories.forEach((cat) => {
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = "category";
+                card.setAttribute("aria-expanded", "false");
+                card.setAttribute("aria-controls", "topicPanel");
+
+                const title = document.createElement("h3");
+                title.textContent = cat.title;
+
+                const subtitle = document.createElement("p");
+                subtitle.textContent = cat.subtitle;
+
+                card.appendChild(title);
+                card.appendChild(subtitle);
+
+                card.addEventListener("click", () => {
+                    const isActive = card.classList.contains("active");
+                    closeAllCategories();
+
+                    if (!isActive) {
+                        card.classList.add("active");
+                        card.setAttribute("aria-expanded", "true");
+
+                        const header = document.createElement("div");
+                        header.className = "topic-panel-header";
+
+                        const info = document.createElement("div");
+                        const h3 = document.createElement("h3");
+                        h3.textContent = cat.title;
+                        const p = document.createElement("p");
+                        p.textContent = cat.subtitle + " • " + cat.words.length + " words";
+                        info.appendChild(h3);
+                        info.appendChild(p);
+
+                        const closeBtn = document.createElement("button");
+                        closeBtn.type = "button";
+                        closeBtn.className = "topic-close";
+                        closeBtn.setAttribute("aria-label", "Close " + cat.title);
+                        closeBtn.textContent = "×";
+                        closeBtn.addEventListener("click", closeAllCategories);
+
+                        header.appendChild(info);
+                        header.appendChild(closeBtn);
+
+                        const filter = document.createElement("input");
+                        filter.type = "search";
+                        filter.className = "topic-filter";
+                        filter.placeholder = "Filter words in " + cat.title + " (English or Malayalam)...";
+                        filter.setAttribute("aria-label", "Filter words in " + cat.title);
+
+                        const listWrap = document.createElement("div");
+                        listWrap.className = "topic-words-wrap";
+                        listWrap.appendChild(buildWordList(cat.words));
+
+                        filter.addEventListener("input", () => {
+                            const query = filter.value.trim().toLowerCase();
+                            const filtered = query
+                                ? cat.words.filter((entry) =>
+                                    entry.en.toLowerCase().includes(query) ||
+                                    entry.ml.toLowerCase().includes(query)
+                                )
+                                : cat.words;
+
+                            listWrap.innerHTML = "";
+                            if (filtered.length === 0) {
+                                const empty = document.createElement("p");
+                                empty.className = "topic-empty";
+                                empty.textContent = "No matching words found.";
+                                listWrap.appendChild(empty);
+                            } else {
+                                listWrap.appendChild(buildWordList(filtered));
+                            }
+                            p.textContent = cat.subtitle + " • " + filtered.length + (query ? " of " + cat.words.length : "") + " words";
+                        });
+
+                        topicPanel.appendChild(header);
+                        topicPanel.appendChild(filter);
+                        topicPanel.appendChild(listWrap);
+                        topicPanel.hidden = false;
+                    }
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        function renderCategories() {
+            const list = document.getElementById("categoryList");
+
+            categories.forEach((cat, idx) => {
+                const item = document.createElement("div");
+                item.className = "category-item";
+
+                const panelId = "panel-" + cat.id;
+
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "category-toggle";
+                button.setAttribute("aria-expanded", "false");
+                button.setAttribute("aria-controls", panelId);
+
+                const left = document.createElement("div");
+                left.className = "category-left";
+
+                const index = document.createElement("span");
+                index.className = "category-index";
+                index.textContent = String(idx + 1).padStart(2, "0");
+
+                const info = document.createElement("div");
+                info.className = "category-info";
+
+                const title = document.createElement("h3");
+                title.textContent = cat.title;
+
+                const subtitle = document.createElement("p");
+                subtitle.textContent = cat.subtitle;
+
+                info.appendChild(title);
+                info.appendChild(subtitle);
+                left.appendChild(index);
+                left.appendChild(info);
+
+                const right = document.createElement("div");
+                right.className = "category-right";
+
+                const count = document.createElement("span");
+                count.className = "category-count";
+                count.textContent = cat.words.length + " words";
+
+                const chevron = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                chevron.setAttribute("class", "category-chevron");
+                chevron.setAttribute("viewBox", "0 0 24 24");
+                chevron.setAttribute("fill", "none");
+                chevron.setAttribute("stroke", "currentColor");
+                chevron.setAttribute("stroke-width", "2.2");
+                chevron.setAttribute("stroke-linecap", "round");
+                chevron.setAttribute("stroke-linejoin", "round");
+                chevron.setAttribute("aria-hidden", "true");
+
+                const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                path.setAttribute("d", "M6 9l6 6 6-6");
+                chevron.appendChild(path);
+
+                right.appendChild(count);
+                right.appendChild(chevron);
+                button.appendChild(left);
+                button.appendChild(right);
+
+                const panel = document.createElement("div");
+                panel.className = "category-panel";
+                panel.id = panelId;
+                panel.hidden = true;
+                panel.appendChild(buildWordList(cat.words));
+
+                button.addEventListener("click", () => {
+                    const isOpen = item.classList.contains("open");
+                    closeAllCategories();
+
+                    if (!isOpen) {
+                        item.classList.add("open");
+                        button.setAttribute("aria-expanded", "true");
+                        panel.hidden = false;
+                    }
+                });
+
+                item.appendChild(button);
+                item.appendChild(panel);
+                list.appendChild(item);
+            });
+        }
+
+        renderTopicCategories();
+        renderCategories();
+
+    </script>
+
+</body>
+
+</html>
+>>>>>>> 6a74437b63f5d9958a87f95c550d63ea8c0f15f2
